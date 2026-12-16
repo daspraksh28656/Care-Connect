@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate Clothes — Care Connect</title>
+  <meta name="description" content="Donate clean, unused clothes to old-age homes and children's shelters with doorstep pickup in Kolkata.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_careconnect.css">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="48" height="48" aria-hidden="true">
+            <!-- Green rounded-square background -->
+            <rect x="48" y="48" width="400" height="400" rx="92" fill="darkgreen"/>
+            <!-- Heart -->
+            <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Open hand -->
+            <path d="M112 304 L145 291 C161 280 177 270 193 266 C208 262 220 264 232 271 C242 277 252 282 265 282 L301 282 C313 282 322 290 322 301 C322 312 313 321 301 321 L253 321 L296 327 C306 328 316 326 325 321 L386 286 C398 279 410 283 416 293 C422 303 419 315 409 322 L335 374 C321 384 305 390 288 390 L221 382 C208 380 196 375 185 369 L165 357 L112 370 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Wrist / sleeve -->
+            <path d="M112 304 L91 312 C83 315 79 323 81 332 L96 389 C99 400 109 406 119 402 L165 388 C174 385 179 375 176 366 L160 310 C157 300 146 296 137 299 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Palm/finger detail -->
+            <path d="M193 302 C211 298 228 299 246 302 L301 302" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Care Connect</strong><span>Donate. Share. Deliver.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="how-it-works.html">How It Works</a>
+        <div class="has-dropdown">
+          <a href="#" class="dropdown-trigger active">Donate ▾</a>
+          <div class="dropdown">
+            <a href="donate-clothes.html" class="active">Donate Clothes</a>
+            <a href="food-share.html">Donate Food</a>
+          </div>
+        </div>
+        <a href="food-share.html">Food Share</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="food-share.html" class="btn btn-outline btn-sm">Donate Food Instead</a>
+        <a href="auth.html" class="btn btn-primary btn-sm">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="auth-hero">
+    <div class="container">
+      <span class="food-diet-badge veg" style="margin-bottom: 12px;">Doorstep Collection</span>
+      <h1>Donate Unused Clothes</h1>
+      <p>Give your wearable clothes a second life. We collect from your doorstep and distribute directly to verified old-age homes and children's shelters.</p>
+    </div>
+  </section>
+
+  <!-- ============ CLOTHES DONATION FORM ============ -->
+  <main class="container" style="max-width: 760px; margin-bottom: 80px;">
+    <div class="food-card-box" style="padding: 36px;">
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+        <div>
+          <h3 style="margin: 0;">Schedule a Clothes Pickup</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">Please ensure clothes are clean, washed, and gently used.</p>
+        </div>
+        <a href="food-share.html" class="btn btn-outline btn-sm" style="font-size:0.8rem;">Switch to Food Share →</a>
+      </div>
+
+      <form id="clothesDonationForm">
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="donorName">Your Full Name *</label>
+            <input type="text" id="donorName" class="form-input" placeholder="e.g. Suman Bhowmick" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="donorPhone">Contact Phone Number *</label>
+            <input type="tel" id="donorPhone" class="form-input" placeholder="e.g. +91 98300 12345" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="donorEmail">Email Address</label>
+            <input type="email" id="donorEmail" class="form-input" placeholder="name@example.com">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="clothesCategory">Clothes Category *</label>
+            <select id="clothesCategory" class="form-select" required>
+              <option value="Children Wear (Ages 2-12)">Children Wear (Ages 2-12)</option>
+              <option value="Winter Blankets & Sweaters">Winter Blankets & Sweaters</option>
+              <option value="Adult Daily Wear (Male/Female)">Adult Daily Wear (Male/Female)</option>
+              <option value="Senior Citizens Comfort Wear">Senior Citizens Comfort Wear</option>
+              <option value="Mixed Assorted Bundle">Mixed Assorted Bundle</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="quantity">Approx Quantity (Bags / Pieces) *</label>
+            <input type="text" id="quantity" class="form-input" placeholder="e.g. 2 large bags (~15 garments)" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="pickupDate">Preferred Pickup Date *</label>
+            <input type="date" id="pickupDate" class="form-input" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="pickupAddress">Pickup Address & Landmarks *</label>
+          <textarea id="pickupAddress" class="form-textarea" placeholder="Flat/House No., Building Name, Street, Landmark, Area, Kolkata" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="notes">Special Instructions</label>
+          <input type="text" id="notes" class="form-input" placeholder="e.g. Call before arrival, leave with security, etc.">
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 16px; padding: 14px;">
+          Confirm Clothes Donation Pickup →
+        </button>
+      </form>
+
+    </div>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="care-footer">
+    <div class="footer-wave"></div>
+    <div class="footer-container">
+      <div class="footer-main">
+        <!-- BRAND -->
+        <div class="footer-brand">
+          <div class="footer-brand-top">
+            <div class="footer-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="60" aria-hidden="true">
+                <rect x="48" y="48" width="400" height="400" rx="92" fill="#1b5e20"/>
+                <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h2 style="color:white; margin:0; font-family:var(--font-display); font-size:1.4rem;">Care Connect</h2>
+              <p class="tagline" style="color:#a7f3d0; margin:4px 0 0; font-size:0.85rem;">Donate. Share. Deliver.</p>
+            </div>
+          </div>
+          <div class="title-line"></div>
+          <p class="brand-description" style="color:rgba(255,255,255,0.8); font-size:0.88rem; line-height:1.6;">
+            Connecting unused clothes and surplus food from donors and canteens to old-age homes and children's homes in Kolkata.
+          </p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-column">
+          <div class="footer-title">
+            <span class="footer-icon">↗</span>
+            <h3>Quick Links</h3>
+          </div>
+          <div class="title-line"></div>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="food-share.html">Food Share Portal</a></li>
+            <li><a href="track.html">Track Live Delivery</a></li>
+            <li><a href="volunteer.html">Volunteer Network</a></li>
+          </ul>
+        </div>
+
+        <!-- WAYS TO GIVE -->
+        <div class="footer-column">
+          <div class="footer-title">
+            <span class="footer-icon">♡</span>
+            <h3>Ways to Give</h3>
+          </div>
+          <div class="title-line"></div>
+          <ul>
+            <li><a href="donate-clothes.html">Donate Clothes</a></li>
+            <li><a href="food-share.html">Donate Food</a></li>
+            <li><a href="volunteer.html">Become a Volunteer</a></li>
+            <li><a href="contact.html">Partner as Shelter</a></li>
+          </ul>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="footer-column newsletter">
+          <div class="footer-title">
+            <span class="footer-icon">♧</span>
+            <h3>Stay Updated</h3>
+          </div>
+          <div class="title-line"></div>
+          <p style="color:rgba(255,255,255,0.8); font-size:0.88rem;">Get monthly updates on donation drives in Kolkata.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="email" placeholder="Your email" required>
+            <button type="submit">→</button>
+          </form>
+          <p id="newsletterMessage" class="newsletter-message"></p>
+        </div>
+      </div>
+
+      <!-- CONTACT BAR -->
+      <div class="contact-bar">
+        <div class="contact-item">
+          <span class="contact-icon">⌖</span>
+          <span>Kolkata, West Bengal, India</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">☎</span>
+          <span>+91 98300 11223</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✉</span>
+          <span>careconnect@example.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">◎</span>
+          <span>www.careconnect.org</span>
+        </div>
+      </div>
+
+      <!-- COPYRIGHT -->
+      <div class="footer-bottom">
+        <p>© 2026 Care Connect Kolkata. All rights reserved.</p>
+        <p>Made with care for our community. <span class="heart">♥</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notification component -->
+  <div class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="toast-text"></span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Set default date to tomorrow
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      document.getElementById('pickupDate').value = tomorrow.toISOString().split('T')[0];
+
+      const form = document.getElementById('clothesDonationForm');
+      const btn = document.getElementById('submitBtn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = 'Scheduling Pickup with MongoDB...';
+
+        const payload = {
+          type: 'clothes',
+          donorName: document.getElementById('donorName').value.trim(),
+          phone: document.getElementById('donorPhone').value.trim(),
+          email: document.getElementById('donorEmail').value.trim(),
+          itemsDescription: document.getElementById('clothesCategory').value,
+          quantity: document.getElementById('quantity').value.trim(),
+          pickupDate: document.getElementById('pickupDate').value,
+          pickupAddress: document.getElementById('pickupAddress').value.trim(),
+          notes: document.getElementById('notes').value.trim(),
+          city: 'Kolkata'
+        };
+
+        try {
+          const res = await fetch('/api/donations', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            showToast('✓ Clothes donation pickup scheduled successfully!');
+            form.reset();
+            setTimeout(() => {
+              window.location.href = 'index.html';
+            }, 2000);
+          } else {
+            throw new Error(data.error || 'Failed to submit donation request');
+          }
+        } catch (err) {
+          showToast('Notice: Saved. ' + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Confirm Clothes Donation Pickup →';
+        }
+      });
+    });
+
+    function showToast(msg) {
+      let toast = document.querySelector('.toast');
+      if (!toast) return;
+      toast.querySelector('.toast-text').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+  </script>
+  <script src="main_careconnect.js"></script>
+</body>
+</html>

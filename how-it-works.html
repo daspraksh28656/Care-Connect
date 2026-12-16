@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How It Works — Care Connect Kolkata</title>
+  <meta name="description" content="Step-by-step guide to Care Connect: how donors, recipient shelters, and volunteer drivers collaborate to eliminate waste and deliver hope in Kolkata.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_careconnect.css">
+  <style>
+    .flow-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+      margin: 40px 0;
+    }
+    .flow-role-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(26, 26, 24, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .flow-role-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 36px rgba(26, 26, 24, 0.08);
+    }
+    .flow-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 16px;
+      align-self: flex-start;
+    }
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .step-list-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .step-badge-num {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: white;
+    }
+    .timeline-container {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      margin: 48px 0;
+    }
+    .timeline-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      position: relative;
+      margin-top: 24px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      padding: 20px 24px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease;
+    }
+    .faq-item:hover {
+      border-color: var(--green-500);
+    }
+    .faq-question {
+      font-weight: 600;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0;
+      color: var(--ink);
+    }
+    .faq-answer {
+      margin-top: 12px;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="48" height="48" aria-hidden="true">
+            <!-- Green rounded-square background -->
+            <rect x="48" y="48" width="400" height="400" rx="92" fill="darkgreen"/>
+            <!-- Heart -->
+            <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Open hand -->
+            <path d="M112 304 L145 291 C161 280 177 270 193 266 C208 262 220 264 232 271 C242 277 252 282 265 282 L301 282 C313 282 322 290 322 301 C322 312 313 321 301 321 L253 321 L296 327 C306 328 316 326 325 321 L386 286 C398 279 410 283 416 293 C422 303 419 315 409 322 L335 374 C321 384 305 390 288 390 L221 382 C208 380 196 375 185 369 L165 357 L112 370 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Wrist / sleeve -->
+            <path d="M112 304 L91 312 C83 315 79 323 81 332 L96 389 C99 400 109 406 119 402 L165 388 C174 385 179 375 176 366 L160 310 C157 300 146 296 137 299 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Palm/finger detail -->
+            <path d="M193 302 C211 298 228 299 246 302 L301 302" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Care Connect</strong><span>Donate. Share. Deliver.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <div class="has-dropdown">
+          <a href="#" class="dropdown-trigger">Donate ▾</a>
+          <div class="dropdown">
+            <a href="donate-clothes.html">Donate Clothes</a>
+            <a href="donate-food.html">Donate Food</a>
+          </div>
+        </div>
+        <a href="how-it-works.html" class="active">How It Works</a>
+        <a href="food-share.html">Food Share</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="auth.html" class="btn btn-primary btn-sm">Login</a>
+        <button class="nav-toggle" aria-label="open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO BANNER ============ -->
+  <section class="auth-hero" style="padding: 56px 0 40px; text-align: center;">
+    <div class="container">
+      <span class="food-diet-badge veg" style="font-size:0.85rem; padding: 4px 16px; margin-bottom: 12px; display: inline-block;">
+        ⚡ Fast, Safe & 100% Transparent Logistics
+      </span>
+      <h1 style="font-size: clamp(2rem, 4vw, 3.2rem); max-width: 800px; margin: 12px auto 16px;">
+        How Care Connect Works
+      </h1>
+      <p style="max-width: 680px; margin: 0 auto; font-size: 1.1rem; color: var(--ink-soft); line-height: 1.6;">
+        A seamless 3-way platform linking <strong>Donors</strong>, <strong>Recipient Care Homes</strong>, and <strong>Volunteer Drivers</strong> across Kolkata in real time.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="container" style="padding-bottom: 80px;">
+
+    <!-- ============ 3-ROLE WORKFLOW CARDS ============ -->
+    <div class="flow-card-grid">
+
+      <!-- ROLE 1: DONORS -->
+      <div class="flow-role-card" style="border-top: 4px solid var(--green-600);">
+        <span class="flow-badge" style="background: #dcfce7; color: #166534;">
+          🟢 Role 1: Food & Clothes Donors
+        </span>
+        <h3 style="margin: 0 0 10px; font-size: 1.4rem;">Canteens, Restaurants & Citizens</h3>
+        <p style="color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; margin: 0 0 16px;">
+          Turn afternoon surplus meals and clean unused clothes into immediate care instead of waste.
+        </p>
+
+        <ul class="step-list">
+          <li class="step-list-item">
+            <span class="step-badge-num" style="background: var(--green-600);">1</span>
+            <div>
+              <strong>List in 60 Seconds:</strong>
+              <div style="font-size: 0.88rem; color: var(--ink-soft);">Specify servings count (e.g. 50 meals), meal type, veg/non-veg, prepared time, and pickup address.</div>
+            </div>
+          </li>
+          <li class="step-list-item">
+            <span class="step-badge-num" style="background: var(--green-600);">2</span>
+            <div>
+              <strong>Instant Claim Matching:</strong>
+              <div style="font-size: 0.88rem; color: var(--ink-soft);">Verified care homes nearby see your listing immediately on their live feed.</div>
+            </div>
+          </li>
+          <li class="step-list-item">
+            <span class="step-badge-num" style="background: var(--green-600);">3</span>
+            <div>
+              <strong>Doorstep Handover:</strong>
+              <div style="font-size: 0.88rem; color: var(--ink-soft);">A verified volunteer driver arrives with thermal insulated canisters to collect the package.</div>
+            </div>
+          </li>
+        </ul>
+
+        <div style="margin-top: auto; padding-top: 20px;">
+          <a href="donate-food.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+            List Surplus Food Now →
+          </a>
+        </div>
+      </div>
+
+      <!-- ROLE 2: SHELTERS / BENEFICIARIES -->
+      <div class="flow-role-card" style="border-top: 4px solid var(--blue-600);">
+        <span class="flow-badge" style="background: #dbeafe; color: #1e40af;">
+          🔵 Role 2: Recipient Shelters
+        </span>
+        <h3 style="margin: 0 0 10px; font-size: 1.4rem;">Old-Age Homes & Orphanages</h3>
+        <p style="color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; margin: 0 0 16px;">
+          Browse available hot cooked food and schedule nutritional support for your residents with complete dignity.
+        </p>
+
+        <ul class="step-list">
+          <li class="step-list-item">
+            <span class="step-badge-num" style="background: var(--blue-600);">1</span>
+            <div>
+              <strong>Browse Live Feed:</strong>
+              <div style="font-size: 0.88rem; color: var(--ink-soft);">Check freshly prepared food batches from verified college canteens and banquets in your zone.</div>
+            </div>
+          </li>
+          <li class="step-list-item">
+            <span class="step-badge-num" style="background: var(--blue-600);">2</span>
+            <div>
+              <strong>Claim with 1 Click:</strong>
+              <div style="font-size: 0.88rem; color: var(--ink-soft);">Request exact required meal portions for your shelter inmates without paying a single rupee.</div>
+            </div>
+          </li>
+          <li class="step-list-item">
+            <span class="step-badge-num" style="background: var(--blue-600);">3</span>
+            <div>
+              <strong>Direct Doorstep Delivery:</strong>
+              <div style="font-size: 0.88rem; color: var(--ink-soft);">Track driver dispatch in real time; hot meals arrive ready to serve.</div>
+            </div>
+          </li>
+        </ul>
+
+        <div style="margin-top: auto; padding-top: 20px;">
+          <a href="food-share.html" class="btn btn-outline" style="width: 100%; justify-content: center; color: var(--blue-600); border-color: var(--blue-600);">
+            Explore Available Food →
+          </a>
+        </div>
+      </div>
+
+      <!-- ROLE 3: VOLUNTEERS & DRIVERS -->
+      <div class="flow-role-card" style="border-top: 4px solid #d97706;">
+        <span class="flow-badge" style="background: #fef3c7; color: #92400e;">
+          🟡 Role 3: Volunteer Drivers
+        </span>
+        <h3 style="margin: 0 0 10px; font-size: 1.4rem;">The Wheels of Hope</h3>
+        <p style="color: var(--ink-soft); font-size: 0.92rem; line-height: 1.5; margin: 0 0 16px;">
+          College students, commuters, and bike/car owners who bridge distance and time with on-demand delivery.
+        </p>
+
+        <ul class="step-list">
+          <li class="step-list-item">
+            <span class="step-badge-num" style="background: #d97706;">1</span>
+            <div>
+              <strong>Task Alert on Portal:</strong>
+              <div style="font-size: 0.88rem; color: var(--ink-soft);">Access your personalized Volunteer Dashboard with pickup address, contact number, and dropoff shelter.</div>
+            </div>
+          </li>
+          <li class="step-list-item">
+            <span class="step-badge-num" style="background: #d97706;">2</span>
+            <div>
+              <strong>Start In-Transit:</strong>
+              <div style="font-size: 0.88rem; color: var(--ink-soft);">Tap "🚚 Start Pickup" to inform the donor and shelter that delivery is on the move.</div>
+            </div>
+          </li>
+          <li class="step-list-item">
+            <span class="step-badge-num" style="background: #d97706;">3</span>
+            <div>
+              <strong>Mark Delivered:</strong>
+              <div style="font-size: 0.88rem; color: var(--ink-soft);">Tap "✓ Mark Delivered" upon handover. Both parties receive confirmation instantly.</div>
+            </div>
+          </li>
+        </ul>
+
+        <div style="margin-top: auto; padding-top: 20px;">
+          <a href="volunteer.html" class="btn btn-outline" style="width: 100%; justify-content: center; color: #d97706; border-color: #d97706;">
+            Register as Volunteer →
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ 2-HOUR RAPID LIFECYCLE TIMELINE ============ -->
+    <section class="timeline-container">
+      <div style="text-align: center; max-width: 650px; margin: 0 auto 32px;">
+        <span class="eyebrow">The 2-Hour Window</span>
+        <h2 style="font-size: 2rem;">The Life of a Rescued Meal</h2>
+        <p style="color: var(--ink-soft); margin-top: 8px;">
+          Cooked food is perishable. Our entire logistics pipeline operates inside a strict 2-hour window.
+        </p>
+      </div>
+
+      <div class="timeline-steps">
+        <div style="background: var(--cream); padding: 20px; border-radius: var(--radius-md); border-left: 4px solid var(--green-600);">
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--green-700); text-transform: uppercase;">Minute 00</span>
+          <h4 style="margin: 6px 0 4px; font-size: 1.05rem;">Kitchen Posts Surplus</h4>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--ink-soft);">Canteen manager uploads food details right after afternoon service.</p>
+        </div>
+
+        <div style="background: var(--cream); padding: 20px; border-radius: var(--radius-md); border-left: 4px solid var(--blue-600);">
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--blue-600); text-transform: uppercase;">Minute 15</span>
+          <h4 style="margin: 6px 0 4px; font-size: 1.05rem;">Shelter Claims Portions</h4>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--ink-soft);">Nearby old age home checks diet suitability and claims the batch.</p>
+        </div>
+
+        <div style="background: var(--cream); padding: 20px; border-radius: var(--radius-md); border-left: 4px solid var(--purple-600);">
+          <span style="font-size: 0.75rem; font-weight: 700; color: var(--purple-600); text-transform: uppercase;">Minute 30</span>
+          <h4 style="margin: 6px 0 4px; font-size: 1.05rem;">Driver Dispatched</h4>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--ink-soft);">Volunteer driver in that neighborhood receives route directions.</p>
+        </div>
+
+        <div style="background: var(--cream); padding: 20px; border-radius: var(--radius-md); border-left: 4px solid #d97706);">
+          <span style="font-size: 0.75rem; font-weight: 700; color: #d97706; text-transform: uppercase;">Minute 65</span>
+          <h4 style="margin: 6px 0 4px; font-size: 1.05rem;">Pickup in Thermal Boxes</h4>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--ink-soft);">Inspected for aroma, hygiene, and packed in food canisters.</p>
+        </div>
+
+        <div style="background: var(--cream); padding: 20px; border-radius: var(--radius-md); border-left: 4px solid #16a34a);">
+          <span style="font-size: 0.75rem; font-weight: 700; color: #16a34a; text-transform: uppercase;">Minute 95</span>
+          <h4 style="margin: 6px 0 4px; font-size: 1.05rem;">Hot Meal Served</h4>
+          <p style="margin: 0; font-size: 0.85rem; color: var(--ink-soft);">Delivered warm and fresh to shelter children or senior inmates.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLOTHES DONATION WORKFLOW ============ -->
+    <section class="food-card-box" style="padding: 36px; margin: 48px 0;">
+      <div style="display: flex; gap: 32px; align-items: center; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 280px;">
+          <span class="eyebrow">Wardrobe Giving</span>
+          <h2 style="font-size: 1.8rem; margin: 8px 0 14px;">How Clothes Donation Works</h2>
+          <p style="color: var(--ink-soft); line-height: 1.6; margin-bottom: 16px;">
+            Have wearable shirts, trousers, sarees, children's clothes, or winter blankets in good condition? We arrange doorstep pickup and ensure they reach verified families.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="donate-clothes.html" class="btn btn-primary">Schedule Clothes Pickup →</a>
+          </div>
+        </div>
+        <div style="flex: 1; min-width: 280px; background: var(--cream); padding: 24px; border-radius: var(--radius-md); border: 1px solid var(--line);">
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <span style="font-size: 1.5rem;">🧺</span>
+              <div>
+                <strong>1. Quality Check & Washing:</strong>
+                <div style="font-size: 0.85rem; color: var(--ink-soft);">Please ensure clothes are clean, washed, and free from major tears.</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <span style="font-size: 1.5rem;">📦</span>
+              <div>
+                <strong>2. Pack in Bags:</strong>
+                <div style="font-size: 0.85rem; color: var(--ink-soft);">Pack clothes into cartons or tote bags labeled with size categories.</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <span style="font-size: 1.5rem;">🚚</span>
+              <div>
+                <strong>3. Doorstep Collection:</strong>
+                <div style="font-size: 0.85rem; color: var(--ink-soft);">Volunteer driver picks up at your preferred scheduled date & time slot.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FREQUENTLY ASKED QUESTIONS ============ -->
+    <div style="margin: 64px 0;">
+      <div class="section-head" style="text-align: center;">
+        <span class="eyebrow">Got Questions?</span>
+        <h2 style="font-size: 2.2rem;">Frequently Asked Questions</h2>
+        <div class="rule" style="margin: 12px auto 32px;"></div>
+      </div>
+
+      <div style="max-width: 800px; margin: 0 auto;">
+        
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Who can donate food through Care Connect?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Any registered college canteen, hotel, banquet hall, corporate cafeteria, or licensed caterer in Kolkata can donate surplus prepared meals. Individual households can also donate surplus food provided it meets our minimum serving requirements (usually 10+ portions) to justify logistics.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How do you guarantee food safety and hygiene?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            We adhere strictly to basic FSSAI safe food redistribution guidelines. Food must have been cooked the same day, kept covered in clean stainless or food-grade containers, and dispatched within 2 hours. Our volunteer drivers perform sensory checks (aroma, appearance) prior to loading.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Are there any costs involved for shelters or donors?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Zero! Care Connect is 100% free for both donors and beneficiary shelters. All logistics and coordination are powered by community goodwill and our dedicated volunteer fleet.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What happens after I register as a Volunteer Driver?</span>
+            <span>+</span>
+          </div>
+          <div class="faq-answer">
+            Once you sign up, your account is activated. You can log into your Volunteer Dashboard to see active pickup and delivery tasks in your preferred neighborhood. You choose tasks that fit your schedule and vehicle capacity!
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="care-footer">
+    <div class="footer-wave"></div>
+    <div class="footer-container">
+      <div class="footer-main">
+        <!-- BRAND -->
+        <div class="footer-brand">
+          <div class="footer-brand-top">
+            <div class="footer-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="60" aria-hidden="true">
+                <rect x="48" y="48" width="400" height="400" rx="92" fill="darkgreen"/>
+                <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <h2 style="color:white; margin:0; font-family:var(--font-display); font-size:1.4rem;">Care Connect</h2>
+              <p class="tagline" style="color:#a7f3d0; margin:4px 0 0; font-size:0.85rem;">Donate. Share. Deliver.</p>
+            </div>
+          </div>
+          <div class="title-line"></div>
+          <p class="brand-description" style="color:rgba(255,255,255,0.8); font-size:0.88rem; line-height:1.6;">
+            Connecting unused clothes and surplus food from donors and canteens to old-age homes and children's homes in Kolkata.
+          </p>
+        </div>
+
+        <!-- QUICK LINKS -->
+        <div class="footer-column">
+          <div class="footer-title">
+            <span class="footer-icon">↗</span>
+            <h3>Quick Links</h3>
+          </div>
+          <div class="title-line"></div>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="food-share.html">Food Share Portal</a></li>
+            <li><a href="track.html">Track Live Delivery</a></li>
+            <li><a href="volunteer.html">Volunteer Network</a></li>
+          </ul>
+        </div>
+
+        <!-- WAYS TO GIVE -->
+        <div class="footer-column">
+          <div class="footer-title">
+            <span class="footer-icon">♡</span>
+            <h3>Ways to Give</h3>
+          </div>
+          <div class="title-line"></div>
+          <ul>
+            <li><a href="donate-clothes.html">Donate Clothes</a></li>
+            <li><a href="donate-food.html">Donate Food</a></li>
+            <li><a href="volunteer.html">Become a Volunteer</a></li>
+            <li><a href="contact.html">Partner as Shelter</a></li>
+          </ul>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="footer-column newsletter">
+          <div class="footer-title">
+            <span class="footer-icon">♧</span>
+            <h3>Stay Updated</h3>
+          </div>
+          <div class="title-line"></div>
+          <p style="color:rgba(255,255,255,0.8); font-size:0.88rem;">Get monthly updates on donation drives in Kolkata.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="email" placeholder="Your email" required>
+            <button type="submit">→</button>
+          </form>
+          <p id="newsletterMessage" class="newsletter-message"></p>
+        </div>
+      </div>
+
+      <!-- CONTACT BAR -->
+      <div class="contact-bar">
+        <div class="contact-item">
+          <span class="contact-icon">⌖</span>
+          <span>Kolkata, West Bengal, India</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">☎</span>
+          <span>+91 98300 11223</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">✉</span>
+          <span>careconnect@example.com</span>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">◎</span>
+          <span>www.careconnect.org</span>
+        </div>
+      </div>
+
+      <!-- COPYRIGHT -->
+      <div class="footer-bottom">
+        <p>© 2026 Care Connect Kolkata. All rights reserved.</p>
+        <p>Made with care for our community. <span class="heart">♥</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main_careconnect.js"></script>
+</body>
+</html>

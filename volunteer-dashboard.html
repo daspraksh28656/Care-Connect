@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Volunteer & Driver Dashboard — Care Connect Kolkata</title>
+  <meta name="description" content="Care Connect Volunteer Driver Dashboard: Manage assigned food collection and delivery routes, update transit status, and edit volunteer profile.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_careconnect.css">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="48" height="48" aria-hidden="true">
+            <!-- Green rounded-square background -->
+            <rect x="48" y="48" width="400" height="400" rx="92" fill="darkgreen"/>
+            <!-- Heart -->
+            <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Open hand -->
+            <path d="M112 304 L145 291 C161 280 177 270 193 266 C208 262 220 264 232 271 C242 277 252 282 265 282 L301 282 C313 282 322 290 322 301 C322 312 313 321 301 321 L253 321 L296 327 C306 328 316 326 325 321 L386 286 C398 279 410 283 416 293 C422 303 419 315 409 322 L335 374 C321 384 305 390 288 390 L221 382 C208 380 196 375 185 369 L165 357 L112 370 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Wrist / sleeve -->
+            <path d="M112 304 L91 312 C83 315 79 323 81 332 L96 389 C99 400 109 406 119 402 L165 388 C174 385 179 375 176 366 L160 310 C157 300 146 296 137 299 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Palm/finger detail -->
+            <path d="M193 302 C211 298 228 299 246 302 L301 302" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Care Connect</strong><span>Donate. Share. Deliver.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="food-share.html">Food Share</a>
+        <a href="track.html" class="nav-auth-track-link">Track</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button onclick="logoutSession()" class="btn btn-outline btn-sm" style="color:var(--ink-soft);">
+          🚪 Switch / Logout
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO HEADER ============ -->
+  <section class="auth-hero" style="padding: 36px 0 20px;">
+    <div class="container">
+      <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span class="food-diet-badge veg" style="font-size:0.85rem; padding:4px 14px; background:#fef3c7; color:#92400e;">
+          🚗 Volunteer Driver Portal
+        </span>
+        <span class="food-status-badge status-available" id="dashStatus">DISPATCH READY</span>
+      </div>
+      <h1 id="volGreeting">Volunteer Driver Dashboard</h1>
+      <p style="margin: 0;">View your assigned pickup and delivery routes, update transit status in real time, and edit your profile.</p>
+    </div>
+  </section>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="container" style="padding-bottom: 80px;">
+
+    <!-- 1. VOLUNTEER PROFILE CARD WITH EDIT OPTION -->
+    <section class="food-card-box" style="margin-bottom: 32px; padding: 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.3rem;">Driver & Volunteer Profile</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">
+            Your contact, vehicle, and operating area registered in Care Connect's database.
+          </p>
+        </div>
+        
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+          <button onclick="openProfileEditModal()" class="btn btn-primary btn-sm" style="background:#d97706; border-color:#d97706;">
+            ✏️ Edit Profile Option
+          </button>
+          <button onclick="toggleDriverOnline()" id="btnDriverStatus" class="btn btn-outline btn-sm" style="color:var(--green-700); border-color:var(--green-600); font-weight:600;">
+            🟢 Status: Active & Available
+          </button>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; background: var(--cream); padding: 22px; border-radius: var(--radius-md); border: 1px solid var(--line);">
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Volunteer Name</span>
+          <h4 id="volName" style="margin: 4px 0 0; font-size: 1.05rem;">Rahul Mukherjee</h4>
+        </div>
+
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Phone / WhatsApp</span>
+          <h4 id="volPhone" style="margin: 4px 0 0; font-size: 1.05rem;">+91 98311 00223</h4>
+        </div>
+
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Vehicle / Transport</span>
+          <h4 id="volVehicle" style="margin: 4px 0 0; font-size: 1.05rem; color: var(--purple-600);">Maruti Eeco (WB-02-AK-4411)</h4>
+        </div>
+
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Operating Area / City</span>
+          <h4 id="volCity" style="margin: 4px 0 0; font-size: 1.05rem;">Salt Lake & Central Kolkata</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. VOLUNTEER KPI CARDS -->
+    <div class="admin-stats-grid" style="margin-bottom: 32px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));">
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-orange">🍲</div>
+        <div class="admin-stat-info">
+          <h5 id="statAvailableFood">0</h5>
+          <p>Available Donor Food</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-blue">🚚</div>
+        <div class="admin-stat-info">
+          <h5 id="statAssignedTasks">0</h5>
+          <p>My Active Routes</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-purple">⏱️</div>
+        <div class="admin-stat-info">
+          <h5 id="statInTransitTasks">0</h5>
+          <p>In Transit Currently</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-green">✅</div>
+        <div class="admin-stat-info">
+          <h5 id="statDeliveredTasks">0</h5>
+          <p>Completed Deliveries</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. ALL DONOR FOOD LISTINGS (VIEW ALL & CONFIRM DELIVERY) -->
+    <section class="food-card-box" style="margin-bottom: 32px; padding: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.3rem;">🍲 All Donor Surplus Food Listings</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">
+            All surplus meals and food donations posted by donors. Click <strong>🛵 Confirm & Accept Delivery</strong> to assign the pickup to yourself.
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <button onclick="filterDonorFoodTable('all')" class="btn btn-outline btn-sm btn-filter-food active" id="btnFilterAll">All Food</button>
+          <button onclick="filterDonorFoodTable('available')" class="btn btn-outline btn-sm btn-filter-food" id="btnFilterAvailable">⚡ Available for Pickup</button>
+          <button onclick="filterDonorFoodTable('active')" class="btn btn-outline btn-sm btn-filter-food" id="btnFilterActive">🚚 Active / In-Transit</button>
+          <button onclick="loadVolunteerTasks()" class="btn btn-outline btn-sm">↻ Refresh</button>
+        </div>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Food Item & Category</th>
+              <th>🟢 Donor & Pickup Point</th>
+              <th>🔵 Delivery Destination</th>
+              <th>Status</th>
+              <th>Volunteer Confirmation Action</th>
+            </tr>
+          </thead>
+          <tbody id="allDonorFoodTableBody">
+            <tr><td colspan="5" style="text-align:center; padding:32px;">Loading all donor surplus food from database...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. ASSIGNED DELIVERY TASKS TABLE -->
+    <section class="food-card-box" style="padding: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.3rem;">🛵 My Confirmed & Active Delivery Routes</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">
+            Collect hot meals from the donor canteen/restaurant and deliver directly to the destination care home.
+          </p>
+        </div>
+        <div style="display: flex; gap: 8px;">
+          <a href="track.html" class="btn btn-primary btn-sm" style="background:#15803d; border-color:#15803d; font-weight:700;">📍 Open Live GPS Map</a>
+          <button onclick="loadVolunteerTasks()" class="btn btn-outline btn-sm">↻ Refresh Tasks</button>
+        </div>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Food Item & Quantity</th>
+              <th>🟢 Pickup Point (Donor)</th>
+              <th>🔵 Delivery Point (Shelter)</th>
+              <th>Delivery Status</th>
+              <th>Update Delivery Status</th>
+            </tr>
+          </thead>
+          <tbody id="volunteerTasksTableBody">
+            <tr><td colspan="5" style="text-align:center; padding:32px;">Loading your assigned routes from MongoDB...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================
+       MODAL: EDIT VOLUNTEER PROFILE
+       ======================================================== -->
+  <div class="cc-modal-backdrop" id="profileEditModal">
+    <div class="cc-modal-box" style="max-width: 560px;">
+      <div class="cc-modal-header">
+        <h3 style="margin: 0; font-size: 1.3rem;">✏️ Edit Volunteer Driver Profile</h3>
+        <button class="cc-modal-close" onclick="closeProfileEditModal()" aria-label="Close modal">✕</button>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 18px;">
+        Update your driver contact details, vehicle registration, and coverage area in MongoDB Atlas.
+      </p>
+
+      <form id="profileEditForm">
+        <input type="hidden" id="editUserId">
+
+        <div class="form-group">
+          <label class="form-label" for="editName">Full Name *</label>
+          <input type="text" id="editName" class="form-input" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="editPhone">Phone Number *</label>
+            <input type="tel" id="editPhone" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="editCity">City / Location *</label>
+            <input type="text" id="editCity" class="form-input" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editVehicle">Vehicle Details (Model / Reg. No.)</label>
+          <input type="text" id="editVehicle" class="form-input" placeholder="e.g. Maruti Eeco (WB-02-AK-4411) or Honda Activa">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editAddress">Operating Neighborhood / Coverage</label>
+          <input type="text" id="editAddress" class="form-input" placeholder="e.g. Salt Lake, Park Street, New Town, Sealdah">
+        </div>
+
+        <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+          <button type="button" class="btn btn-outline" onclick="closeProfileEditModal()">Cancel</button>
+          <button type="submit" id="saveProfileBtn" class="btn btn-primary" style="background:#d97706; border-color:#d97706;">
+            Save Profile to Database →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification component -->
+  <div class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="toast-text"></span>
+  </div>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    let volunteerUser = null;
+    let isOnline = true;
+    let allDonorFoodListings = [];
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initVolunteerSession();
+      initProfileForm();
+      loadVolunteerTasks();
+    });
+
+    async function initVolunteerSession() {
+      const stored = localStorage.getItem('careconnect_user');
+      if (stored) {
+        try {
+          const u = JSON.parse(stored);
+          if (u.role === 'volunteer') volunteerUser = u;
+        } catch (e) {}
+      }
+
+      // Default fallback bound to live MongoDB volunteer document
+      if (!volunteerUser) {
+        volunteerUser = {
+          _id: '6ae2518b907446fadd4dad30',
+          name: 'Rahul Mukherjee (Volunteer Driver)',
+          email: 'volunteer@careconnect.org',
+          phone: '+91 98311 00223',
+          role: 'volunteer',
+          organization: 'Maruti Eeco (WB-02-AK-4411)',
+          address: 'Salt Lake Block CD',
+          city: 'Kolkata',
+          status: 'active'
+        };
+      }
+
+      // Try fetching fresh data from MongoDB
+      if (volunteerUser._id || volunteerUser.id) {
+        try {
+          const res = await fetch(`/api/users/${volunteerUser._id || volunteerUser.id}`);
+          const data = await res.json();
+          if (data.success && data.user) {
+            volunteerUser = data.user;
+            localStorage.setItem('careconnect_user', JSON.stringify(volunteerUser));
+          }
+        } catch (e) {}
+      }
+
+      renderVolunteerProfile();
+    }
+
+    function renderVolunteerProfile() {
+      document.getElementById('volGreeting').textContent = `Welcome, ${volunteerUser.name || 'Volunteer'}!`;
+      document.getElementById('volName').textContent = volunteerUser.name || 'Rahul Mukherjee (Volunteer Driver)';
+      document.getElementById('volPhone').textContent = volunteerUser.phone || '+91 98311 00223';
+      document.getElementById('volVehicle').textContent = volunteerUser.organization || 'Maruti Eeco (WB-02-AK-4411)';
+      document.getElementById('volCity').textContent = `${volunteerUser.address || 'Salt Lake Block CD'}, ${volunteerUser.city || 'Kolkata'}`;
+      document.getElementById('dashStatus').textContent = `STATUS: ${(volunteerUser.status || 'active').toUpperCase()}`;
+    }
+
+    function openProfileEditModal() {
+      if (!volunteerUser) {
+        volunteerUser = {
+          _id: '6ae2518b907446fadd4dad30',
+          name: 'Rahul Mukherjee (Volunteer Driver)',
+          phone: '+91 98311 00223',
+          city: 'Kolkata',
+          organization: 'Maruti Eeco (WB-02-AK-4411)',
+          address: 'Salt Lake Block CD'
+        };
+      }
+      document.getElementById('editUserId').value = volunteerUser._id || volunteerUser.id || '6ae2518b907446fadd4dad30';
+      document.getElementById('editName').value = volunteerUser.name || 'Rahul Mukherjee (Volunteer Driver)';
+      document.getElementById('editPhone').value = volunteerUser.phone || '+91 98311 00223';
+      document.getElementById('editCity').value = volunteerUser.city || 'Kolkata';
+      document.getElementById('editVehicle').value = volunteerUser.organization || 'Maruti Eeco (WB-02-AK-4411)';
+      document.getElementById('editAddress').value = volunteerUser.address || 'Salt Lake Block CD';
+      document.getElementById('profileEditModal').classList.add('open');
+    }
+
+    function closeProfileEditModal() {
+      const modal = document.getElementById('profileEditModal');
+      if (modal) modal.classList.remove('open');
+    }
+
+    // Close on Escape or click outside
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeProfileEditModal();
+    });
+    document.addEventListener('click', (e) => {
+      const modal = document.getElementById('profileEditModal');
+      if (modal && e.target === modal) closeProfileEditModal();
+    });
+
+    function initProfileForm() {
+      const form = document.getElementById('profileEditForm');
+      const btn = document.getElementById('saveProfileBtn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = 'Saving to MongoDB...';
+
+        const userId = document.getElementById('editUserId').value || volunteerUser._id || volunteerUser.id;
+        const payload = {
+          name: document.getElementById('editName').value.trim(),
+          phone: document.getElementById('editPhone').value.trim(),
+          city: document.getElementById('editCity').value.trim(),
+          organization: document.getElementById('editVehicle').value.trim(),
+          address: document.getElementById('editAddress').value.trim()
+        };
+
+        try {
+          if (userId) {
+            const res = await fetch(`/api/users/${userId}`, {
+              method: 'PUT',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+              volunteerUser = data.user;
+              localStorage.setItem('careconnect_user', JSON.stringify(volunteerUser));
+              showToast('✓ Volunteer profile updated successfully in MongoDB!');
+            } else {
+              throw new Error(data.error || 'Failed to update profile');
+            }
+          } else {
+            Object.assign(volunteerUser, payload);
+            localStorage.setItem('careconnect_user', JSON.stringify(volunteerUser));
+            showToast('✓ Profile updated locally!');
+          }
+
+          renderVolunteerProfile();
+          closeProfileEditModal();
+        } catch (err) {
+          showToast('Error saving profile: ' + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Save Profile to Database →';
+        }
+      });
+    }
+
+    function toggleDriverOnline() {
+      isOnline = !isOnline;
+      const btn = document.getElementById('btnDriverStatus');
+      if (isOnline) {
+        btn.textContent = '🟢 Status: Active & Available';
+        btn.style.color = 'var(--green-700)';
+        btn.style.borderColor = 'var(--green-600)';
+        showToast('You are now Online and available for dispatch.');
+      } else {
+        btn.textContent = '⏸️ Status: On Break / Offline';
+        btn.style.color = '#64748b';
+        btn.style.borderColor = '#94a3b8';
+        showToast('Status set to Offline / Busy.');
+      }
+    }
+
+    async function loadVolunteerTasks() {
+      const volTbody = document.getElementById('volunteerTasksTableBody');
+
+      try {
+        const res = await fetch('/api/volunteer/tasks');
+        const data = await res.json();
+        if (data.success) {
+          const tasks = data.tasks || [];
+          allDonorFoodListings = data.allFood || [];
+          const availableFood = data.availableFood || [];
+
+          const statAvailEl = document.getElementById('statAvailableFood');
+          if (statAvailEl) statAvailEl.textContent = availableFood.length;
+          document.getElementById('statAssignedTasks').textContent = tasks.filter(t => t.status === 'assigned').length;
+          document.getElementById('statInTransitTasks').textContent = tasks.filter(t => t.status === 'in-transit').length;
+          document.getElementById('statDeliveredTasks').textContent = tasks.filter(t => t.status === 'delivered').length;
+
+          // 1. Render All Donor Surplus Food Listings
+          filterDonorFoodTable(currentFilter);
+
+          // 2. Render My Assigned Routes Table
+          if (tasks.length === 0) {
+            volTbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:32px; color:var(--ink-soft);">No delivery routes assigned yet. Browse the "All Donor Surplus Food" table above and click <strong>🛵 Confirm & Accept Delivery</strong> to claim a route!</td></tr>`;
+          } else {
+            volTbody.innerHTML = tasks.map(task => {
+              const hasRecipient = task.recipient && task.recipient.organization;
+
+              return `
+                <tr>
+                  <td>
+                    <strong>${escapeHtml(task.title)}</strong>
+                    <div style="font-size:0.78rem; color:var(--green-700); font-weight:600;">${escapeHtml(task.quantity)} (~${task.servingsCount || 10} meals)</div>
+                    <div style="font-size:0.75rem; color:var(--ink-soft);">Diet: ${escapeHtml(task.dietType || 'Veg')} | Expiry: ${escapeHtml(task.expiryHours || 'Fresh')}</div>
+                  </td>
+
+                  <td>
+                    <strong>${escapeHtml(task.donor?.name || 'Kitchen')}</strong>
+                    <div style="font-size:0.78rem; color:#15803d; font-weight:600;">📞 ${escapeHtml(task.donor?.phone || '')}</div>
+                    <div style="font-size:0.75rem; color:var(--ink-soft);">📍 ${escapeHtml(task.donor?.address || '')}</div>
+                  </td>
+
+                  <td>
+                    ${hasRecipient ? `
+                      <strong style="color:var(--blue-600);">${escapeHtml(task.recipient.organization)}</strong>
+                      <div style="font-size:0.78rem;">👤 ${escapeHtml(task.recipient.name || 'Coordinator')} (${escapeHtml(task.recipient.phone || '')})</div>
+                      <div style="font-size:0.75rem; color:var(--ink-soft);">📍 ${escapeHtml(task.recipient.address || '')}</div>
+                    ` : `<span style="color:var(--ink-soft); font-style:italic;">Nearest Shelter Partner</span>`}
+                  </td>
+
+                  <td>
+                    <span class="food-status-badge status-${task.status}">${task.status.toUpperCase()}</span>
+                  </td>
+
+                  <td>
+                    <div class="action-btn-group" style="display:flex; flex-wrap:wrap; gap:6px;">
+                      ${task.status === 'assigned' ? `
+                        <button class="btn-action" style="background:#f3e8ff; color:var(--purple-600); font-weight:600;" onclick="changeTaskStatus('${task._id}', 'in-transit')">
+                          🚚 Start Pickup (In-Transit)
+                        </button>
+                      ` : ''}
+
+                      ${task.status === 'in-transit' ? `
+                        <button class="btn-action btn-action-deliver" style="font-weight:600;" onclick="changeTaskStatus('${task._id}', 'delivered')">
+                          ✓ Mark Delivered to Shelter
+                        </button>
+                      ` : ''}
+
+                      ${task.status === 'delivered' ? `
+                        <span style="color:#16a34a; font-weight:600; font-size:0.85rem;">✓ Delivered Successfully</span>
+                      ` : ''}
+
+                      <a href="track.html" class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:0.75rem;">
+                        📍 Live Track
+                      </a>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          }
+        }
+      } catch (err) {
+        volTbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#b91c1c;">Failed to load delivery routes.</td></tr>`;
+      }
+    }
+
+    function renderAllDonorFood(items) {
+      const tbody = document.getElementById('allDonorFoodTableBody');
+      if (!tbody) return;
+
+      if (!items || items.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:32px; color:var(--ink-soft);">No surplus food listings found. When donors post food, it will appear here instantly.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = items.map(food => {
+        const isAvail = food.status === 'available';
+        const isMine = food.assignedVolunteer && (
+          (volunteerUser && food.assignedVolunteer.name && food.assignedVolunteer.name.toLowerCase().includes(volunteerUser.name.toLowerCase().split(' ')[0])) ||
+          (volunteerUser && volunteerUser.phone && food.assignedVolunteer.phone === volunteerUser.phone)
+        );
+        const hasRecipient = food.recipient && food.recipient.organization;
+
+        return `
+          <tr>
+            <td>
+              <strong style="font-size:1.02rem;">${escapeHtml(food.title)}</strong>
+              <div style="font-size:0.8rem; color:var(--green-700); font-weight:600; margin-top:2px;">
+                ${escapeHtml(food.quantity)} (~${food.servingsCount || 10} meals)
+              </div>
+              <div style="font-size:0.75rem; color:var(--ink-soft); margin-top:3px;">
+                <span class="food-diet-badge ${food.dietType === 'Veg' ? 'veg' : 'non-veg'}" style="font-size:0.7rem; padding:1px 6px;">${food.dietType || 'Veg'}</span>
+                • ${escapeHtml(food.category || 'Cooked Meals')}
+                • ${escapeHtml(food.expiryHours || 'Consume fresh')}
+              </div>
+            </td>
+
+            <td>
+              <div style="font-weight:700; color:var(--ink-dark);">${escapeHtml(food.donor?.name || 'Kolkata Donor')}</div>
+              <div style="font-size:0.78rem; color:#15803d; font-weight:600;">📞 ${escapeHtml(food.donor?.phone || '--')}</div>
+              <div style="font-size:0.75rem; color:var(--ink-soft); margin-top:2px;">📍 ${escapeHtml(food.donor?.address || 'Kolkata')}</div>
+              <div style="font-size:0.72rem; color:#64748b;">Org: ${escapeHtml(food.donor?.orgType || 'Individual')}</div>
+            </td>
+
+            <td>
+              ${hasRecipient ? `
+                <strong style="color:var(--blue-600);">${escapeHtml(food.recipient.organization)}</strong>
+                <div style="font-size:0.78rem;">👤 ${escapeHtml(food.recipient.name || 'Coordinator')} (${escapeHtml(food.recipient.phone || '')})</div>
+                <div style="font-size:0.75rem; color:var(--ink-soft);">📍 ${escapeHtml(food.recipient.address || 'Kolkata')}</div>
+              ` : `
+                <span style="display:inline-block; font-size:0.78rem; background:#f1f5f9; color:#475569; padding:3px 8px; border-radius:4px; font-weight:500;">
+                  🏥 Nearest Kolkata Shelter Partner
+                </span>
+                <div style="font-size:0.72rem; color:var(--ink-soft); margin-top:2px;">Auto-paired upon volunteer pickup</div>
+              `}
+            </td>
+
+            <td>
+              ${isAvail ? `
+                <span class="food-status-badge status-available" style="background:#fef3c7; color:#b45309; font-weight:700;">
+                  ⚡ READY FOR PICKUP
+                </span>
+              ` : food.status === 'assigned' ? `
+                <span class="food-status-badge status-assigned" style="background:#dcfce7; color:#15803d; font-weight:700;">
+                  🟢 VOLUNTEER CONFIRMED
+                </span>
+                <div style="font-size:0.75rem; color:var(--ink-soft); margin-top:3px;">Driver: ${escapeHtml(food.assignedVolunteer?.name || '')}</div>
+              ` : food.status === 'in-transit' ? `
+                <span class="food-status-badge status-in-transit" style="background:#e0e7ff; color:#4338ca; font-weight:700;">
+                  🚚 IN TRANSIT
+                </span>
+              ` : `
+                <span class="food-status-badge status-delivered" style="background:#d1fae5; color:#047857; font-weight:700;">
+                  ✅ DELIVERED
+                </span>
+              `}
+            </td>
+
+            <td>
+              ${isAvail ? `
+                <button class="btn btn-primary btn-sm" style="background:#15803d; border-color:#15803d; font-weight:700; white-space:nowrap; box-shadow:0 2px 6px rgba(21,128,61,0.25);" onclick="confirmVolunteerDelivery('${food._id}', '${escapeHtml(food.title).replace(/'/g, "\\'")}')">
+                  🛵 Confirm & Accept Delivery
+                </button>
+              ` : isMine ? `
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <span style="color:#15803d; font-weight:700; font-size:0.85rem;">✓ Confirmed by You</span>
+                  <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    ${food.status === 'assigned' ? `
+                      <button class="btn-action" style="background:#f3e8ff; color:var(--purple-600); font-weight:600; font-size:0.75rem; padding:4px 8px;" onclick="changeTaskStatus('${food._id}', 'in-transit')">
+                        🚚 Start Pickup
+                      </button>
+                    ` : food.status === 'in-transit' ? `
+                      <button class="btn-action btn-action-deliver" style="font-weight:600; font-size:0.75rem; padding:4px 8px;" onclick="changeTaskStatus('${food._id}', 'delivered')">
+                        ✓ Mark Delivered
+                      </button>
+                    ` : ''}
+                    <a href="track.html" class="btn btn-outline btn-sm" style="font-size:0.75rem; padding:4px 8px;">📍 Track</a>
+                  </div>
+                </div>
+              ` : `
+                <div style="font-size:0.8rem; color:var(--ink-soft);">
+                  Assigned to <strong>${escapeHtml(food.assignedVolunteer?.name || 'Driver')}</strong>
+                  <div style="margin-top:4px;"><a href="track.html" class="btn btn-outline btn-sm" style="font-size:0.72rem; padding:2px 8px;">📍 View Route</a></div>
+                </div>
+              `}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function confirmVolunteerDelivery(foodId, foodTitle) {
+      if (!confirm(`Do you want to confirm & accept delivery for:\n"${foodTitle}"?\n\nYou will be assigned as the delivery driver partner.`)) {
+        return;
+      }
+
+      const payload = {
+        volunteerName: volunteerUser?.name || 'Rahul Mukherjee (Volunteer Driver)',
+        volunteerPhone: volunteerUser?.phone || '+91 98311 00223',
+        vehicle: volunteerUser?.organization || 'Maruti Eeco (WB-02-AK-4411)'
+      };
+
+      try {
+        const res = await fetch(`/api/volunteer/confirm-delivery/${foodId}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast(`✓ Confirmed! You are now assigned to collect and deliver: ${foodTitle}`);
+          loadVolunteerTasks();
+        } else {
+          showToast('Failed to confirm delivery: ' + (data.error || 'Server error'));
+        }
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      }
+    }
+
+    function filterDonorFoodTable(type) {
+      currentFilter = type;
+      document.querySelectorAll('.btn-filter-food').forEach(btn => btn.classList.remove('active'));
+      const activeBtn = document.getElementById(
+        type === 'available' ? 'btnFilterAvailable' :
+        type === 'active' ? 'btnFilterActive' : 'btnFilterAll'
+      );
+      if (activeBtn) activeBtn.classList.add('active');
+
+      let filtered = allDonorFoodListings;
+      if (type === 'available') {
+        filtered = allDonorFoodListings.filter(f => f.status === 'available');
+      } else if (type === 'active') {
+        filtered = allDonorFoodListings.filter(f => f.status === 'assigned' || f.status === 'in-transit');
+      }
+      renderAllDonorFood(filtered);
+    }
+
+    async function changeTaskStatus(id, newStatus) {
+      try {
+        const res = await fetch(`/api/food/status/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast(`✓ Route status updated to ${newStatus.toUpperCase()}`);
+          loadVolunteerTasks();
+        } else {
+          showToast('Failed to update status: ' + (data.error || 'Server error'));
+        }
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      }
+    }
+
+    function logoutSession() {
+      localStorage.removeItem('careconnect_user');
+      showToast('Logged out. Redirecting to Login...');
+      setTimeout(() => {
+        window.location.href = 'auth.html';
+      }, 800);
+    }
+
+    function showToast(msg) {
+      let toast = document.querySelector('.toast');
+      if (!toast) return;
+      toast.querySelector('.toast-text').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+  <script src="main_careconnect.js"></script>
+</body>
+</html>

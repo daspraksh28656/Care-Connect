@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User & Shelter Dashboard — Care Connect</title>
+  <meta name="description" content="Care Connect Recipient Shelter Dashboard: Track food requests, deliveries, and edit organization profile.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_careconnect.css">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="48" height="48" aria-hidden="true">
+            <!-- Green rounded-square background -->
+            <rect x="48" y="48" width="400" height="400" rx="92" fill="darkgreen"/>
+            <!-- Heart -->
+            <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Open hand -->
+            <path d="M112 304 L145 291 C161 280 177 270 193 266 C208 262 220 264 232 271 C242 277 252 282 265 282 L301 282 C313 282 322 290 322 301 C322 312 313 321 301 321 L253 321 L296 327 C306 328 316 326 325 321 L386 286 C398 279 410 283 416 293 C422 303 419 315 409 322 L335 374 C321 384 305 390 288 390 L221 382 C208 380 196 375 185 369 L165 357 L112 370 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Wrist / sleeve -->
+            <path d="M112 304 L91 312 C83 315 79 323 81 332 L96 389 C99 400 109 406 119 402 L165 388 C174 385 179 375 176 366 L160 310 C157 300 146 296 137 299 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Palm/finger detail -->
+            <path d="M193 302 C211 298 228 299 246 302 L301 302" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Care Connect</strong><span>Donate. Share. Deliver.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="food-share.html">Food Share</a>
+        <a href="track.html" class="nav-auth-track-link">Track</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="track.html" class="btn btn-primary btn-sm" style="background:var(--blue-600);">📍 Track Deliveries</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO HEADER ============ -->
+  <section class="auth-hero" style="padding: 36px 0 20px;">
+    <div class="container">
+      <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span class="food-diet-badge status-assigned" style="font-size:0.85rem; padding:4px 14px;">🔵 Shelter / Recipient Portal</span>
+        <span class="food-status-badge status-available" id="dashStatus">STATUS: ACTIVE</span>
+      </div>
+      <h1 id="userGreeting">Shelter & Beneficiary Dashboard</h1>
+      <p style="margin: 0;">Track claimed food parcels, volunteer driver delivery progress, and update shelter coordinates.</p>
+    </div>
+  </section>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="container" style="padding-bottom: 80px;">
+
+    <!-- 1. SHELTER PROFILE CARD WITH EDIT OPTION -->
+    <section class="food-card-box" style="margin-bottom: 32px; padding: 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.3rem;">Shelter Profile Details</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">
+            Verified address and superintendent contact information for volunteer delivery dropoffs.
+          </p>
+        </div>
+        <button onclick="openProfileEditModal()" class="btn btn-primary btn-sm" style="background:var(--blue-600);">
+          ✏️ Edit Profile Option
+        </button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; background: var(--cream); padding: 22px; border-radius: var(--radius-md); border: 1px solid var(--line);">
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Superintendent / In-Charge</span>
+          <h4 id="profName" style="margin: 4px 0 0; font-size: 1.05rem;">--</h4>
+        </div>
+
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Home / Shelter Name</span>
+          <h4 id="profOrg" style="margin: 4px 0 0; font-size: 1.05rem; color: var(--blue-600);">--</h4>
+        </div>
+
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Facility Type</span>
+          <h4 id="profOrgType" style="margin: 4px 0 0; font-size: 1.05rem;">--</h4>
+        </div>
+
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Contact Phone</span>
+          <h4 id="profPhone" style="margin: 4px 0 0; font-size: 1.05rem;">--</h4>
+        </div>
+
+        <div style="grid-column: 1 / -1;">
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Delivery Dropoff Address</span>
+          <h4 id="profAddress" style="margin: 4px 0 0; font-size: 1.02rem; font-family: var(--font-body); font-weight: 500;">--</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. RECIPIENT METRIC CARDS -->
+    <div class="admin-stats-grid" style="margin-bottom: 32px;">
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-blue">🍲</div>
+        <div class="admin-stat-info">
+          <h5 id="statClaimed">0</h5>
+          <p>Total Food Parcels Claimed</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-purple">🚚</div>
+        <div class="admin-stat-info">
+          <h5 id="statInTransit">0</h5>
+          <p>In Delivery Progress</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-green">🏠</div>
+        <div class="admin-stat-info">
+          <h5 id="statResidents">45+</h5>
+          <p>Residents Supported Daily</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. MY REQUESTED FOOD PARCELS -->
+    <section class="food-card-box" style="padding: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.25rem;">Our Shelter's Food Requests & Deliveries</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">Real-time tracking of food shipments on their way to your home.</p>
+        </div>
+        <a href="track.html" class="btn btn-primary btn-sm" style="background:var(--blue-600);">📍 Track Active Shipments</a>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Food Item</th>
+              <th>Quantity & Servings</th>
+              <th>Donor Kitchen</th>
+              <th>Status</th>
+              <th>Volunteer Driver Assigned</th>
+              <th>Live Tracking</th>
+            </tr>
+          </thead>
+          <tbody id="userClaimsTableBody">
+            <tr><td colspan="6" style="text-align:center; padding:28px;">Loading your shelter's claimed meals...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PROFILE EDIT MODAL ============ -->
+  <div class="cc-modal-backdrop" id="profileEditModal">
+    <div class="cc-modal-box">
+      <div class="cc-modal-header">
+        <h3 style="margin: 0; font-size: 1.25rem;">Edit Shelter Profile</h3>
+        <button class="cc-modal-close" onclick="closeProfileEditModal()" aria-label="Close modal">×</button>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 18px;">
+        Update your shelter's contact details, facility category, or delivery address in MongoDB Atlas.
+      </p>
+
+      <form id="profileEditForm">
+        <input type="hidden" id="editUserId">
+
+        <div class="form-group">
+          <label class="form-label" for="editName">Superintendent / Contact Name *</label>
+          <input type="text" id="editName" class="form-input" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="editPhone">Contact Phone Number *</label>
+            <input type="tel" id="editPhone" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editCity">City *</label>
+            <input type="text" id="editCity" class="form-input" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="editOrg">Shelter / Home Name *</label>
+            <input type="text" id="editOrg" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editOrgType">Facility Category *</label>
+            <select id="editOrgType" class="form-select">
+              <option value="Old Age Home">Old Age Home / Senior Care</option>
+              <option value="Children Shelter">Children Shelter / Orphanage</option>
+              <option value="Community Kitchen">Community Kitchen</option>
+              <option value="Individual Shelter">Individual Beneficiary</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editAddress">Delivery Dropoff Address & Gate *</label>
+          <textarea id="editAddress" class="form-textarea" required></textarea>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 20px;">
+          <button type="button" class="btn btn-outline" style="flex: 1; justify-content: center;" onclick="closeProfileEditModal()">Cancel</button>
+          <button type="submit" id="saveProfileBtn" class="btn btn-primary" style="flex: 2; justify-content: center; background:var(--blue-600);">
+            Save Shelter Changes →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification component -->
+  <div class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="toast-text"></span>
+  </div>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    let shelterUser = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initShelterSession();
+      initProfileForm();
+    });
+
+    async function initShelterSession() {
+      const stored = localStorage.getItem('careconnect_user');
+      if (stored) {
+        try {
+          const u = JSON.parse(stored);
+          if (u.role === 'user') shelterUser = u;
+        } catch (e) {}
+      }
+
+      // Default shelter user fallback
+      if (!shelterUser) {
+        shelterUser = {
+          name: 'Sister Priyanka',
+          email: 'shelter@sunrise.org',
+          phone: '+91 98302 44556',
+          role: 'user',
+          organization: 'Sunrise Senior Care Home',
+          orgType: 'Old Age Home',
+          address: 'Salt Lake Block CD, Kolkata',
+          city: 'Kolkata',
+          status: 'active'
+        };
+      }
+
+      // Fetch fresh profile from MongoDB
+      try {
+        const res = await fetch(`/api/users/${shelterUser._id || shelterUser.id || shelterUser.email}`);
+        const data = await res.json();
+        if (data.success && data.user) {
+          shelterUser = data.user;
+          localStorage.setItem('careconnect_user', JSON.stringify(shelterUser));
+        }
+      } catch (e) {}
+
+      renderShelterProfile();
+      loadShelterActivity();
+    }
+
+    function renderShelterProfile() {
+      document.getElementById('userGreeting').textContent = `Welcome, ${shelterUser.name}!`;
+      document.getElementById('profName').textContent = shelterUser.name || '--';
+      document.getElementById('profOrg').textContent = shelterUser.organization || 'Community Shelter';
+      document.getElementById('profOrgType').textContent = shelterUser.orgType || 'Old Age Home';
+      document.getElementById('profPhone').textContent = shelterUser.phone || '--';
+      document.getElementById('profAddress').textContent = `${shelterUser.address || 'Kolkata'}, ${shelterUser.city || 'Kolkata'}`;
+      document.getElementById('dashStatus').textContent = `STATUS: ${(shelterUser.status || 'active').toUpperCase()}`;
+    }
+
+    function openProfileEditModal() {
+      document.getElementById('editUserId').value = shelterUser._id || shelterUser.id || '';
+      document.getElementById('editName').value = shelterUser.name || '';
+      document.getElementById('editPhone').value = shelterUser.phone || '';
+      document.getElementById('editCity').value = shelterUser.city || 'Kolkata';
+      document.getElementById('editOrg').value = shelterUser.organization || '';
+      if (shelterUser.orgType) document.getElementById('editOrgType').value = shelterUser.orgType;
+      document.getElementById('editAddress').value = shelterUser.address || '';
+      document.getElementById('profileEditModal').classList.add('open');
+    }
+
+    function closeProfileEditModal() {
+      document.getElementById('profileEditModal').classList.remove('open');
+    }
+
+    function initProfileForm() {
+      const form = document.getElementById('profileEditForm');
+      const btn = document.getElementById('saveProfileBtn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = 'Saving to MongoDB...';
+
+        const userId = document.getElementById('editUserId').value || shelterUser._id || shelterUser.id;
+        const payload = {
+          name: document.getElementById('editName').value.trim(),
+          phone: document.getElementById('editPhone').value.trim(),
+          city: document.getElementById('editCity').value.trim(),
+          organization: document.getElementById('editOrg').value.trim(),
+          orgType: document.getElementById('editOrgType').value,
+          address: document.getElementById('editAddress').value.trim()
+        };
+
+        try {
+          const res = await fetch(`/api/users/${userId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            shelterUser = { ...shelterUser, ...data.user };
+            localStorage.setItem('careconnect_user', JSON.stringify(shelterUser));
+            showToast('✓ Shelter profile updated successfully in MongoDB Atlas!');
+            closeProfileEditModal();
+            renderShelterProfile();
+          } else {
+            throw new Error(data.error || 'Failed to update profile');
+          }
+        } catch (err) {
+          showToast('Notice: ' + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Save Shelter Changes →';
+        }
+      });
+    }
+
+    async function loadShelterActivity() {
+      const tbody = document.getElementById('userClaimsTableBody');
+
+      try {
+        const res = await fetch(`/api/my-activity?role=user&name=${encodeURIComponent(shelterUser.name)}&org=${encodeURIComponent(shelterUser.organization || '')}`);
+        const data = await res.json();
+        if (data.success) {
+          const claims = data.claims || [];
+
+          document.getElementById('statClaimed').textContent = claims.length;
+          document.getElementById('statInTransit').textContent = claims.filter(c => c.status === 'assigned' || c.status === 'in-transit').length;
+
+          if (claims.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--ink-soft);">No food claimed yet. Click "+ Claim More Food" to request fresh surplus meals for your shelter.</td></tr>`;
+            return;
+          }
+
+          tbody.innerHTML = claims.map(c => `
+            <tr>
+              <td><strong>${escapeHtml(c.title)}</strong></td>
+              <td>${escapeHtml(c.quantity)} (~${c.servingsCount} servings)</td>
+              <td><strong>${escapeHtml(c.donor?.name || 'Kitchen')}</strong><div style="font-size:0.75rem; color:var(--ink-soft);">${escapeHtml(c.donor?.address || '')}</div></td>
+              <td><span class="food-status-badge status-${c.status}">${c.status}</span></td>
+              <td>${c.assignedVolunteer?.name && c.assignedVolunteer.name !== 'Pending assignment' ? `<strong>${escapeHtml(c.assignedVolunteer.name)}</strong> (${escapeHtml(c.assignedVolunteer.phone || '')})` : '<span style="color:#94a3b8;">Assigning Volunteer Driver...</span>'}</td>
+              <td>
+                <a href="track.html" class="btn btn-primary btn-sm" style="padding: 4px 10px; font-size: 0.76rem; border-radius: var(--radius-pill); white-space: nowrap;">
+                  📍 Track Live →
+                </a>
+              </td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#b91c1c;">Unable to load shelter requests.</td></tr>`;
+      }
+    }
+
+    function showToast(msg) {
+      let toast = document.querySelector('.toast');
+      if (!toast) return;
+      toast.querySelector('.toast-text').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+  <script src="main_careconnect.js"></script>
+</body>
+</html>

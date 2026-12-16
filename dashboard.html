@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboards Hub — Care Connect</title>
+  <meta name="description" content="Care Connect Dashboards Hub: Choose separate dashboards for Donors, Shelters, Volunteers, and Admins.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_careconnect.css">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="48" height="48" aria-hidden="true">
+            <!-- Green rounded-square background -->
+            <rect x="48" y="48" width="400" height="400" rx="92" fill="darkgreen"/>
+            <!-- Heart -->
+            <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Open hand -->
+            <path d="M112 304 L145 291 C161 280 177 270 193 266 C208 262 220 264 232 271 C242 277 252 282 265 282 L301 282 C313 282 322 290 322 301 C322 312 313 321 301 321 L253 321 L296 327 C306 328 316 326 325 321 L386 286 C398 279 410 283 416 293 C422 303 419 315 409 322 L335 374 C321 384 305 390 288 390 L221 382 C208 380 196 375 185 369 L165 357 L112 370 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Wrist / sleeve -->
+            <path d="M112 304 L91 312 C83 315 79 323 81 332 L96 389 C99 400 109 406 119 402 L165 388 C174 385 179 375 176 366 L160 310 C157 300 146 296 137 299 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Palm/finger detail -->
+            <path d="M193 302 C211 298 228 299 246 302 L301 302" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Care Connect</strong><span>Donate. Share. Deliver.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="food-share.html">Food Share</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="auth.html" class="btn btn-primary btn-sm">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO HEADER ============ -->
+  <section class="auth-hero" style="padding: 44px 0 28px;">
+    <div class="container">
+      <span class="food-diet-badge veg" style="margin-bottom: 12px;">Dedicated Role Portals</span>
+      <h1>Care Connect Dashboards</h1>
+      <p style="max-width: 650px; margin: 0 auto;">Select your dedicated portal below to access specialized tools, track donations, and edit your profile.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3 COMMUNITY ROLE DASHBOARDS ============ -->
+  <main class="container" style="max-width: 1040px; padding-bottom: 90px;">
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+
+      <!-- 1. DONOR DASHBOARD -->
+      <div class="food-card-box" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--green-600);">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+            <span class="food-diet-badge veg" style="font-size: 0.8rem; padding: 4px 12px;">🟢 Role 1</span>
+            <span class="food-status-badge status-available">For Kitchens</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 1.35rem;">Donor Dashboard</h3>
+          <p style="font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; margin-bottom: 20px;">
+            For college canteens, restaurants, caterers, and individuals donating surplus food and clothes. Includes <strong>Profile Edit Option</strong> and live donation tracking.
+          </p>
+        </div>
+        <a href="donor-dashboard.html" class="btn btn-primary" style="width: 100%; justify-content: center;">
+          Open Donor Dashboard →
+        </a>
+      </div>
+
+      <!-- 2. USER / SHELTER DASHBOARD -->
+      <div class="food-card-box" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid var(--blue-600);">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+            <span class="food-diet-badge status-assigned" style="font-size: 0.8rem; padding: 4px 12px;">🔵 Role 2</span>
+            <span class="food-status-badge status-assigned">For Shelters</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 1.35rem;">User & Shelter Dashboard</h3>
+          <p style="font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; margin-bottom: 20px;">
+            For old-age homes, orphanages, community kitchens, and needy beneficiaries. Track claimed meals, assigned drivers, and use the <strong>Profile Edit Option</strong>.
+          </p>
+        </div>
+        <a href="user-dashboard.html" class="btn btn-primary" style="width: 100%; justify-content: center; background: var(--blue-600);">
+          Open Shelter Dashboard →
+        </a>
+      </div>
+
+      <!-- 3. VOLUNTEER DASHBOARD -->
+      <div class="food-card-box" style="padding: 32px; display: flex; flex-direction: column; justify-content: space-between; border-top: 4px solid #ca8a04;">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px;">
+            <span class="food-diet-badge" style="background:#fef3c7; color:#92400e; font-size: 0.8rem; padding: 4px 12px;">🟡 Role 3</span>
+            <span class="food-status-badge status-available">For Drivers</span>
+          </div>
+          <h3 style="margin: 0 0 8px; font-size: 1.35rem;">Volunteer Driver Dashboard</h3>
+          <p style="font-size: 0.92rem; color: var(--ink-soft); line-height: 1.5; margin-bottom: 20px;">
+            For community volunteers and collection drivers. View assigned pickup and delivery tasks, navigate routes, and update transit status to delivered.
+          </p>
+        </div>
+        <a href="volunteer-dashboard.html" class="btn btn-primary" style="width: 100%; justify-content: center; background: #ca8a04;">
+          Open Volunteer Dashboard →
+        </a>
+      </div>
+
+    </div>
+
+  </main>
+  <script src="main_careconnect.js"></script>
+</body>
+</html>

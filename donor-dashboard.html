@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donor Dashboard — Care Connect</title>
+  <meta name="description" content="Care Connect Donor Dashboard: Manage surplus food, schedule clothes pickups, and edit donor profile.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_careconnect.css">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="48" height="48" aria-hidden="true">
+            <!-- Green rounded-square background -->
+            <rect x="48" y="48" width="400" height="400" rx="92" fill="darkgreen"/>
+            <!-- Heart -->
+            <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Open hand -->
+            <path d="M112 304 L145 291 C161 280 177 270 193 266 C208 262 220 264 232 271 C242 277 252 282 265 282 L301 282 C313 282 322 290 322 301 C322 312 313 321 301 321 L253 321 L296 327 C306 328 316 326 325 321 L386 286 C398 279 410 283 416 293 C422 303 419 315 409 322 L335 374 C321 384 305 390 288 390 L221 382 C208 380 196 375 185 369 L165 357 L112 370 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Wrist / sleeve -->
+            <path d="M112 304 L91 312 C83 315 79 323 81 332 L96 389 C99 400 109 406 119 402 L165 388 C174 385 179 375 176 366 L160 310 C157 300 146 296 137 299 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Palm/finger detail -->
+            <path d="M193 302 C211 298 228 299 246 302 L301 302" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Care Connect</strong><span>Donate. Share. Deliver.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="food-share.html">Food Share</a>
+        <a href="track.html" class="nav-auth-track-link">Track</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="food-share.html#donor" class="btn btn-primary btn-sm">+ Donate Surplus Food</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO HEADER ============ -->
+  <section class="auth-hero" style="padding: 36px 0 20px;">
+    <div class="container">
+      <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span class="food-diet-badge veg" style="font-size:0.85rem; padding:4px 14px;">🟢 Donor Portal</span>
+        <span class="food-status-badge status-available" id="dashStatus">STATUS: ACTIVE</span>
+      </div>
+      <h1 id="donorGreeting">Donor Dashboard</h1>
+      <p style="margin: 0;">Manage your kitchen/canteen surplus donations, schedule clothes pickups, and update your profile.</p>
+    </div>
+  </section>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="container" style="padding-bottom: 80px;">
+
+    <!-- 1. DONOR PROFILE CARD WITH EDIT OPTION -->
+    <section class="food-card-box" style="margin-bottom: 32px; padding: 32px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.3rem;">Donor Profile Details</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">
+            Verified donor organization and kitchen coordinates for volunteer driver pickups.
+          </p>
+        </div>
+        <button onclick="openProfileEditModal()" class="btn btn-primary btn-sm">
+          ✏️ Edit Profile Option
+        </button>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; background: var(--cream); padding: 22px; border-radius: var(--radius-md); border: 1px solid var(--line);">
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Contact Person</span>
+          <h4 id="profName" style="margin: 4px 0 0; font-size: 1.05rem;">--</h4>
+        </div>
+
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Organization / Canteen</span>
+          <h4 id="profOrg" style="margin: 4px 0 0; font-size: 1.05rem; color: var(--green-700);">--</h4>
+        </div>
+
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Category</span>
+          <h4 id="profOrgType" style="margin: 4px 0 0; font-size: 1.05rem;">--</h4>
+        </div>
+
+        <div>
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Phone Number</span>
+          <h4 id="profPhone" style="margin: 4px 0 0; font-size: 1.05rem;">--</h4>
+        </div>
+
+        <div style="grid-column: 1 / -1;">
+          <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--ink-soft); font-weight: 600;">Pickup Address & Landmarks</span>
+          <h4 id="profAddress" style="margin: 4px 0 0; font-size: 1.02rem; font-family: var(--font-body); font-weight: 500;">--</h4>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DONOR METRIC CARDS -->
+    <div class="admin-stats-grid" style="margin-bottom: 32px;">
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-green">🍱</div>
+        <div class="admin-stat-info">
+          <h5 id="statMeals">0</h5>
+          <p>Total Meals Provided</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-orange">⏱️</div>
+        <div class="admin-stat-info">
+          <h5 id="statActive">0</h5>
+          <p>Active Food Listings</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-blue">👕</div>
+        <div class="admin-stat-info">
+          <h5 id="statClothes">0</h5>
+          <p>Clothes Donation Pickups</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOLUNTEER CONFIRMATION BANNER CONTAINER -->
+    <div id="volunteerConfirmationAlert"></div>
+
+    <!-- 3. MY SURPLUS FOOD LISTINGS -->
+    <section class="food-card-box" style="margin-bottom: 32px; padding: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.25rem;">My Surplus Food Listings</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">Real-time status of food donations connecting with shelters.</p>
+        </div>
+        <a href="food-share.html#donor" class="btn btn-primary btn-sm">+ Post New Food Surplus</a>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Food Item & Category</th>
+              <th>Quantity / Servings</th>
+              <th>Diet</th>
+              <th>Status</th>
+              <th>Claimed By (Shelter)</th>
+              <th>Assigned Volunteer</th>
+              <th>Live Tracking</th>
+            </tr>
+          </thead>
+          <tbody id="donorFoodTableBody">
+            <tr><td colspan="7" style="text-align:center; padding:28px;">Loading your food donations...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. MY CLOTHES PICKUPS -->
+    <section class="food-card-box" style="padding: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.25rem;">My Clothes Donation Pickups</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">Scheduled doorstep collections for old-age homes and children shelters.</p>
+        </div>
+        <a href="donate-clothes.html" class="btn btn-outline btn-sm">+ Schedule Clothes Pickup</a>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Clothes Category</th>
+              <th>Quantity / Bags</th>
+              <th>Pickup Date</th>
+              <th>Pickup Location</th>
+              <th>Status</th>
+              <th>Live Tracking</th>
+            </tr>
+          </thead>
+          <tbody id="donorClothesTableBody">
+            <tr><td colspan="6" style="text-align:center; padding:24px;">Loading clothes donations...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ PROFILE EDIT MODAL ============ -->
+  <div class="cc-modal-backdrop" id="profileEditModal">
+    <div class="cc-modal-box">
+      <div class="cc-modal-header">
+        <h3 style="margin: 0; font-size: 1.25rem;">Edit Donor Profile</h3>
+        <button class="cc-modal-close" onclick="closeProfileEditModal()" aria-label="Close modal">×</button>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 18px;">
+        Update your contact details, organization, or kitchen pickup address in MongoDB Atlas.
+      </p>
+
+      <form id="profileEditForm">
+        <input type="hidden" id="editUserId">
+
+        <div class="form-group">
+          <label class="form-label" for="editName">Contact Person Name *</label>
+          <input type="text" id="editName" class="form-input" required>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="editPhone">Contact Phone Number *</label>
+            <input type="tel" id="editPhone" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editCity">City *</label>
+            <input type="text" id="editCity" class="form-input" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label" for="editOrg">Organization / Kitchen Name *</label>
+            <input type="text" id="editOrg" class="form-input" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editOrgType">Donor Category *</label>
+            <select id="editOrgType" class="form-select">
+              <option value="College Canteen">College / University Canteen</option>
+              <option value="Restaurant">Restaurant / Cafe</option>
+              <option value="Event Caterer">Event Caterer / Banquet</option>
+              <option value="Hotel">Hotel / Kitchen</option>
+              <option value="Individual">Individual Donor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="editAddress">Pickup Address & Gate *</label>
+          <textarea id="editAddress" class="form-textarea" required></textarea>
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 20px;">
+          <button type="button" class="btn btn-outline" style="flex: 1; justify-content: center;" onclick="closeProfileEditModal()">Cancel</button>
+          <button type="submit" id="saveProfileBtn" class="btn btn-primary" style="flex: 2; justify-content: center;">
+            Save Profile Changes →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification component -->
+  <div class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="toast-text"></span>
+  </div>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    let donorUser = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initDonorSession();
+      initProfileForm();
+    });
+
+    async function initDonorSession() {
+      const stored = localStorage.getItem('careconnect_user');
+      if (stored) {
+        try {
+          const u = JSON.parse(stored);
+          if (u.role === 'donor') donorUser = u;
+        } catch (e) {}
+      }
+
+      // Default donor fallback
+      if (!donorUser) {
+        donorUser = {
+          name: 'Xavier Canteen Manager',
+          email: 'donor@canteen.com',
+          phone: '+91 98301 22345',
+          role: 'donor',
+          organization: 'St. Xavier’s College Central Canteen',
+          orgType: 'College Canteen',
+          address: '30 Mother Teresa Sarani, Kolkata',
+          city: 'Kolkata',
+          status: 'active'
+        };
+      }
+
+      // Fetch fresh profile from MongoDB
+      try {
+        const res = await fetch(`/api/users/${donorUser._id || donorUser.id || donorUser.email}`);
+        const data = await res.json();
+        if (data.success && data.user) {
+          donorUser = data.user;
+          localStorage.setItem('careconnect_user', JSON.stringify(donorUser));
+        }
+      } catch (e) {}
+
+      renderDonorProfile();
+      loadDonorActivity();
+    }
+
+    function renderDonorProfile() {
+      document.getElementById('donorGreeting').textContent = `Welcome, ${donorUser.name}!`;
+      document.getElementById('profName').textContent = donorUser.name || '--';
+      document.getElementById('profOrg').textContent = donorUser.organization || 'Individual Donor';
+      document.getElementById('profOrgType').textContent = donorUser.orgType || 'College Canteen';
+      document.getElementById('profPhone').textContent = donorUser.phone || '--';
+      document.getElementById('profAddress').textContent = `${donorUser.address || 'Kolkata'}, ${donorUser.city || 'Kolkata'}`;
+      document.getElementById('dashStatus').textContent = `STATUS: ${(donorUser.status || 'active').toUpperCase()}`;
+    }
+
+    function openProfileEditModal() {
+      document.getElementById('editUserId').value = donorUser._id || donorUser.id || '';
+      document.getElementById('editName').value = donorUser.name || '';
+      document.getElementById('editPhone').value = donorUser.phone || '';
+      document.getElementById('editCity').value = donorUser.city || 'Kolkata';
+      document.getElementById('editOrg').value = donorUser.organization || '';
+      if (donorUser.orgType) document.getElementById('editOrgType').value = donorUser.orgType;
+      document.getElementById('editAddress').value = donorUser.address || '';
+      document.getElementById('profileEditModal').classList.add('open');
+    }
+
+    function closeProfileEditModal() {
+      document.getElementById('profileEditModal').classList.remove('open');
+    }
+
+    function initProfileForm() {
+      const form = document.getElementById('profileEditForm');
+      const btn = document.getElementById('saveProfileBtn');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        btn.disabled = true;
+        btn.textContent = 'Saving to MongoDB...';
+
+        const userId = document.getElementById('editUserId').value || donorUser._id || donorUser.id;
+        const payload = {
+          name: document.getElementById('editName').value.trim(),
+          phone: document.getElementById('editPhone').value.trim(),
+          city: document.getElementById('editCity').value.trim(),
+          organization: document.getElementById('editOrg').value.trim(),
+          orgType: document.getElementById('editOrgType').value,
+          address: document.getElementById('editAddress').value.trim()
+        };
+
+        try {
+          const res = await fetch(`/api/users/${userId}`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+
+          if (res.ok && data.success) {
+            donorUser = { ...donorUser, ...data.user };
+            localStorage.setItem('careconnect_user', JSON.stringify(donorUser));
+            showToast('✓ Donor profile updated successfully in MongoDB Atlas!');
+            closeProfileEditModal();
+            renderDonorProfile();
+          } else {
+            throw new Error(data.error || 'Failed to update profile');
+          }
+        } catch (err) {
+          showToast('Notice: ' + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Save Profile Changes →';
+        }
+      });
+    }
+
+    async function loadDonorActivity() {
+      const foodTbody = document.getElementById('donorFoodTableBody');
+      const clothesTbody = document.getElementById('donorClothesTableBody');
+      const alertContainer = document.getElementById('volunteerConfirmationAlert');
+
+      try {
+        const res = await fetch(`/api/my-activity?role=donor&email=${encodeURIComponent(donorUser.email)}&name=${encodeURIComponent(donorUser.name)}&org=${encodeURIComponent(donorUser.organization || '')}`);
+        const data = await res.json();
+        if (data.success) {
+          const food = data.foodDonations || [];
+          const clothes = data.clothesDonations || [];
+
+          document.getElementById('statMeals').textContent = food.reduce((s, f) => s + (f.servingsCount || 0), 0);
+          document.getElementById('statActive').textContent = food.filter(f => f.status === 'available' || f.status === 'assigned' || f.status === 'in-transit').length;
+          document.getElementById('statClothes').textContent = clothes.length;
+
+          // Check if any donation has an active confirmed volunteer
+          const confirmedFood = food.find(f => 
+            (f.status === 'assigned' || f.status === 'in-transit') &&
+            f.assignedVolunteer && f.assignedVolunteer.name &&
+            f.assignedVolunteer.name !== 'Pending assignment' &&
+            f.assignedVolunteer.name !== 'Unassigned'
+          );
+
+          if (alertContainer) {
+            if (confirmedFood) {
+              alertContainer.innerHTML = `
+                <div class="volunteer-confirmed-banner" style="background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%); border: 1.5px solid #86efac; border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 26px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.12);">
+                  <div style="display: flex; align-items: center; gap: 14px;">
+                    <div style="font-size: 2rem; background: #dcfce7; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(22, 163, 74, 0.2);">🛵</div>
+                    <div>
+                      <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="background: #15803d; color: #fff; font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase;">Delivery Confirmed</span>
+                        <h4 style="margin: 0; font-size: 1.05rem; color: #166534; font-weight: 700;">Volunteer Partner Has Confirmed Pickup!</h4>
+                      </div>
+                      <p style="margin: 4px 0 0; font-size: 0.88rem; color: #15803d;">
+                        <strong>${escapeHtml(confirmedFood.assignedVolunteer.name)}</strong> (📞 ${escapeHtml(confirmedFood.assignedVolunteer.phone || '+91 98311 00223')} • ${escapeHtml(confirmedFood.assignedVolunteer.vehicle || 'Volunteer Fleet')}) has confirmed delivery for <strong>"${escapeHtml(confirmedFood.title)}"</strong> to <strong>${escapeHtml(confirmedFood.recipient?.organization || 'Kolkata Shelter')}</strong>.
+                      </p>
+                    </div>
+                  </div>
+                  <a href="track.html" class="btn btn-primary btn-sm" style="background: #15803d; border-color: #15803d; font-weight: 700; padding: 8px 18px; border-radius: var(--radius-pill); box-shadow: 0 3px 8px rgba(21,128,61,0.3);">
+                    📍 Track Live Delivery On Map →
+                  </a>
+                </div>
+              `;
+            } else {
+              alertContainer.innerHTML = '';
+            }
+          }
+
+          // Render Food Table
+          if (food.length === 0) {
+            foodTbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--ink-soft);">No food donations listed yet.</td></tr>`;
+          } else {
+            foodTbody.innerHTML = food.map(f => {
+              const isVolConfirmed = f.assignedVolunteer && f.assignedVolunteer.name &&
+                f.assignedVolunteer.name !== 'Pending assignment' &&
+                f.assignedVolunteer.name !== 'Unassigned';
+              const isDelivered = f.status === 'delivered';
+              const isInTransit = f.status === 'in-transit';
+              const isAssigned = f.status === 'assigned';
+
+              return `
+                <tr>
+                  <td>
+                    <strong style="font-size:0.98rem;">${escapeHtml(f.title)}</strong>
+                    <div style="font-size:0.75rem; color:var(--ink-soft);">${escapeHtml(f.category || 'Cooked Meals')}</div>
+                    <div style="font-size:0.72rem; color:#64748b; margin-top:2px;">Expiry: ${escapeHtml(f.expiryHours || 'Fresh')}</div>
+                  </td>
+                  <td>
+                    <strong>${escapeHtml(f.quantity)}</strong>
+                    <div style="font-size:0.75rem; color:var(--green-700); font-weight:600;">~${f.servingsCount || 10} servings</div>
+                  </td>
+                  <td><span class="food-diet-badge ${f.dietType === 'Veg' ? 'veg' : 'non-veg'}" style="font-size:0.72rem; padding:2px 8px;">${f.dietType || 'Veg'}</span></td>
+                  <td>
+                    ${isAssigned ? `
+                      <span class="food-status-badge status-assigned" style="background:#dcfce7; color:#15803d; font-weight:700;">
+                        🟢 VOLUNTEER CONFIRMED
+                      </span>
+                    ` : isInTransit ? `
+                      <span class="food-status-badge status-in-transit" style="background:#fef3c7; color:#b45309; font-weight:700;">
+                        🚚 ON THE WAY (IN TRANSIT)
+                      </span>
+                    ` : isDelivered ? `
+                      <span class="food-status-badge status-delivered" style="background:#d1fae5; color:#047857; font-weight:700;">
+                        ✅ DELIVERED
+                      </span>
+                    ` : `
+                      <span class="food-status-badge status-available" style="background:#fef3c7; color:#b45309; font-weight:600;">
+                        🟡 Awaiting Volunteer Confirmation
+                      </span>
+                    `}
+                  </td>
+                  <td>
+                    ${f.recipient?.organization ? `
+                      <strong style="color:var(--blue-600);">${escapeHtml(f.recipient.organization)}</strong>
+                      <div style="font-size:0.75rem; color:var(--ink-soft);">${escapeHtml(f.recipient.name || '')}</div>
+                    ` : `<span style="color:var(--ink-soft); font-style:italic;">Pairing with nearby shelter...</span>`}
+                  </td>
+                  <td>
+                    ${isVolConfirmed ? `
+                      <div style="font-weight:700; color:#15803d; font-size:0.92rem;">🛵 ${escapeHtml(f.assignedVolunteer.name)}</div>
+                      <div style="font-size:0.78rem; color:#1e293b; font-weight:600;">📞 ${escapeHtml(f.assignedVolunteer.phone || '+91 98311 00223')}</div>
+                      <div style="font-size:0.74rem; color:var(--ink-soft);">${escapeHtml(f.assignedVolunteer.vehicle || 'Care Connect Vehicle')}</div>
+                      <span style="display:inline-block; margin-top:3px; font-size:0.7rem; background:#dcfce7; color:#166534; padding:1px 6px; border-radius:4px; font-weight:600;">✓ Delivery Confirmed</span>
+                    ` : `
+                      <div style="color:#64748b; font-style:italic; font-size:0.85rem;">⏳ Waiting for Volunteer Confirmation</div>
+                      <div style="font-size:0.72rem; color:#94a3b8;">A volunteer driver will accept shortly</div>
+                    `}
+                  </td>
+                  <td>
+                    ${isVolConfirmed || isDelivered ? `
+                      <a href="track.html" class="btn btn-primary btn-sm" style="padding: 5px 12px; font-size: 0.78rem; font-weight: 700; background: #15803d; border-radius: var(--radius-pill); white-space: nowrap; box-shadow: 0 2px 6px rgba(21,128,61,0.25);">
+                        📍 Track Live Delivery →
+                      </a>
+                    ` : `
+                      <a href="track.html" class="btn btn-outline btn-sm" style="padding: 4px 10px; font-size: 0.76rem; border-radius: var(--radius-pill); white-space: nowrap;">
+                        📍 View Map
+                      </a>
+                    `}
+                  </td>
+                </tr>
+              `;
+            }).join('');
+          }
+
+          // Render Clothes Table
+          if (clothes.length === 0) {
+            clothesTbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--ink-soft);">No clothes pickups scheduled yet.</td></tr>`;
+          } else {
+            clothesTbody.innerHTML = clothes.map(c => `
+              <tr>
+                <td><strong>${escapeHtml(c.itemsDescription || 'Mixed Clothes')}</strong></td>
+                <td>${escapeHtml(c.quantity || '1 Bag')}</td>
+                <td>${c.pickupDate ? new Date(c.pickupDate).toLocaleDateString() : 'Scheduled'}</td>
+                <td>${escapeHtml(c.pickupAddress || 'Kolkata')}</td>
+                <td><span class="food-status-badge status-${c.status || 'pending'}">${c.status || 'pending'}</span></td>
+                <td>
+                  <a href="track.html" class="btn btn-outline btn-sm" style="padding: 4px 10px; font-size: 0.76rem; border-radius: var(--radius-pill); white-space: nowrap; border-color: var(--green-600); color: var(--green-700);">
+                    📍 Track Pickup →
+                  </a>
+                </td>
+              </tr>
+            `).join('');
+          }
+        }
+      } catch (err) {
+        foodTbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#b91c1c;">Unable to load activity.</td></tr>`;
+      }
+    }
+
+    function showToast(msg) {
+      let toast = document.querySelector('.toast');
+      if (!toast) return;
+      toast.querySelector('.toast-text').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+  <script src="main_careconnect.js"></script>
+</body>
+</html>

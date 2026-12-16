@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Delivery Tracking — Care Connect Kolkata</title>
+  <meta name="description" content="Track your surplus food and clothes donations across 20 verified Kolkata shelter partners in real time with Care Connect.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_careconnect.css">
+
+  <!-- Leaflet.js Real Interactive Map Assets -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <style>
+    /* Tracking layout & search bar */
+    .tracking-search-bar {
+      max-width: 580px;
+      margin: 0 auto 24px;
+      display: flex;
+      gap: 10px;
+      background: var(--white);
+      padding: 6px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-sm);
+    }
+    .tracking-search-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      outline: none;
+      font-family: inherit;
+    }
+    .tracking-search-btn {
+      padding: 10px 24px;
+      border-radius: var(--radius-pill);
+    }
+    .quick-track-chips {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    .quick-chip {
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--cream-dim);
+      color: var(--ink-soft);
+      cursor: pointer;
+      border: 1px solid var(--line);
+      transition: all 0.2s ease;
+      font-weight: 500;
+    }
+    .quick-chip:hover, .quick-chip.active {
+      background: #dcfce7;
+      color: #15803d;
+      border-color: #86efac;
+    }
+
+    /* Org Selector Banner */
+    .org-banner-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px 22px;
+      margin-bottom: 26px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.04);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .org-select-input {
+      width: 100%;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 11px 16px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #1e293b;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .org-select-input:focus {
+      border-color: #15803d;
+      box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.15);
+    }
+
+    /* Leaflet Map Container Overrides */
+    #leafletMap {
+      width: 100%;
+      height: 100%;
+      min-height: 480px;
+      border-radius: 18px;
+      z-index: 1;
+    }
+
+    /* Map Mode Switcher Pill */
+    .map-mode-toggle {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 1000;
+      display: flex;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 4px;
+      border-radius: 999px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.14);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      gap: 4px;
+    }
+    .map-mode-btn {
+      border: none;
+      background: transparent;
+      color: #64748b;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+    .map-mode-btn.active {
+      background: #15803d;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(21, 128, 61, 0.35);
+    }
+
+    /* Custom Leaflet Map Markers */
+    .leaflet-custom-marker {
+      background: none;
+      border: none;
+    }
+    .marker-bubble {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+      transform: translate(-50%, -50%);
+      transition: transform 0.2s ease;
+    }
+    .marker-bubble.pickup {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #16a34a;
+    }
+    .marker-bubble.shelter {
+      background: #ffffff;
+      color: #0f172a;
+      border: 2px solid #ea580c;
+    }
+    .marker-bubble.driver {
+      background: #15803d;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      box-shadow: 0 4px 16px rgba(21, 128, 61, 0.45);
+      animation: driverPulse 2s infinite;
+    }
+    @keyframes driverPulse {
+      0% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0.6); }
+      70% { box-shadow: 0 0 0 14px rgba(21, 128, 61, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(21, 128, 61, 0); }
+    }
+
+    /* Shelter Map Pins for All 20 Kolkata Organizations */
+    .shelter-map-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 1.5px solid #ffffff;
+    }
+    .shelter-map-pin:hover {
+      transform: translate(-50%, -50%) scale(1.15);
+      z-index: 9999 !important;
+    }
+    .shelter-map-pin.north { background: #0284c7; color: #ffffff; }
+    .shelter-map-pin.central { background: #d97706; color: #ffffff; }
+    .shelter-map-pin.east { background: #7c3aed; color: #ffffff; }
+    .shelter-map-pin.south { background: #e11d48; color: #ffffff; }
+    .shelter-map-pin.citywide { background: #059669; color: #ffffff; }
+
+    /* Active Selected Shelter Pin */
+    .shelter-map-pin.active-shelter {
+      background: #ea580c !important;
+      color: #ffffff !important;
+      border: 3px solid #ffffff !important;
+      transform: translate(-50%, -50%) scale(1.25);
+      box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.4), 0 8px 24px rgba(0,0,0,0.3) !important;
+      z-index: 10000 !important;
+      animation: shelterPulse 1.8s infinite;
+    }
+    @keyframes shelterPulse {
+      0% { box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.6), 0 4px 14px rgba(0,0,0,0.25); }
+      50% { box-shadow: 0 0 0 10px rgba(234, 88, 12, 0), 0 4px 14px rgba(0,0,0,0.25); }
+      100% { box-shadow: 0 0 0 2px rgba(234, 88, 12, 0.6), 0 4px 14px rgba(0,0,0,0.25); }
+    }
+    .badge-zone {
+      display: inline-block;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-right: 6px;
+    }
+    .badge-zone-north { background: #e0f2fe; color: #0369a1; }
+    .badge-zone-central { background: #fef3c7; color: #b45309; }
+    .badge-zone-east { background: #f3e8ff; color: #7e22ce; }
+    .badge-zone-south { background: #ffe4e6; color: #be123c; }
+    .badge-zone-citywide { background: #dcfce7; color: #15803d; }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="48" height="48" aria-hidden="true">
+            <rect x="48" y="48" width="400" height="400" rx="92" fill="darkgreen"/>
+            <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M112 304 L145 291 C161 280 177 270 193 266 C208 262 220 264 232 271 C242 277 252 282 265 282 L301 282 C313 282 322 290 322 301 C322 312 313 321 301 321 L253 321 L296 327 C306 328 316 326 325 321 L386 286 C398 279 410 283 416 293 C422 303 419 315 409 322 L335 374 C321 384 305 390 288 390 L221 382 C208 380 196 375 185 369 L165 357 L112 370 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M112 304 L91 312 C83 315 79 323 81 332 L96 389 C99 400 109 406 119 402 L165 388 C174 385 179 375 176 366 L160 310 C157 300 146 296 137 299 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M193 302 C211 298 228 299 246 302 L301 302" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Care Connect</strong><span>Donate. Share. Deliver.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <div class="has-dropdown">
+          <a href="#" class="dropdown-trigger">Donate ▾</a>
+          <div class="dropdown">
+            <a href="donate-clothes.html">Donate Clothes</a>
+            <a href="food-share.html">Donate Food</a>
+          </div>
+        </div>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="food-share.html">Food Share</a>
+        <a href="track.html" style="color: var(--green-700); font-weight: 700;">Live Tracking</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="auth.html" class="btn btn-primary btn-sm">Login / Register</a>
+        <button class="nav-toggle" aria-label="open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       LIVE DONATION TRACKING
+  ============================================================ -->
+  <section class="tracking-section" id="track-donation" style="padding: 40px 0 80px;">
+    <div class="container">
+      
+      <!-- Section heading -->
+      <div class="tracking-head" style="margin-bottom: 24px;">
+        <span class="eyebrow">Real-Time Delivery</span>
+        <h2>Track Your Donation Across Kolkata</h2>
+        <div class="rule"></div>
+        <p>Live interactive GPS tracking with 20 verified Kolkata NGO & shelter partners.</p>
+      </div>
+
+      <!-- 20 Verified Organizations Selector Card -->
+      <div class="org-banner-card">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <span style="font-size:1.8rem;">📍</span>
+          <div>
+            <strong style="display:block; font-size:1rem; color:var(--ink);">Select Destination Shelter / NGO (20 Kolkata Organizations)</strong>
+            <span style="font-size:0.82rem; color:var(--ink-soft);">Real Kolkata locations across Dum Dum, Salt Lake, Beniapukur, Garia, etc.</span>
+          </div>
+        </div>
+        <div style="min-width:300px; flex:1; max-width:520px;">
+          <select id="orgSelector" onchange="onSelectOrganization(this.value)" class="org-select-input" aria-label="Select destination NGO">
+            <optgroup label="🟢 North Kolkata (Dum Dum, Belgachia, Dakshineswar, Madhyamgram)">
+              <option value="ORG-01">#CC1025 • Helpp (Dum Dum - 700028)</option>
+              <option value="ORG-02">#CC1026 • Nabatara Foundation (Dum Dum - 700028)</option>
+              <option value="ORG-03">#CC1027 • Hope India Charitable Trust (Durganagar - 700065)</option>
+              <option value="ORG-04">#CC1028 • Dreamer Trust (Madhyamgram - 700129)</option>
+              <option value="ORG-05">#CC1029 • Uday Utsab Foundation (Rajbari, Dum Dum - 700079)</option>
+              <option value="ORG-06">#CC1030 • Rescue And Relief Foundation (Dum Dum - 700074)</option>
+              <option value="ORG-07">#CC1031 • Sujata Child NGO (Belgachia - 700037)</option>
+              <option value="ORG-08">#CC1032 • Adyapeath Mandir (Dakshineswar - 700076)</option>
+            </optgroup>
+            <optgroup label="🔵 Central Kolkata (Beniapukur, Phoolbagan, Ultadanga)">
+              <option value="ORG-09">#CC1033 • Humanity Kolkata (Beniapukur - 700014)</option>
+              <option value="ORG-10">#CC1034 • The Food ATM (CIT Rd, Beniapukur - 700014)</option>
+              <option value="ORG-11">#CC1035 • Kankurgachi Deshoprem Welfare (Phoolbagan - 700054)</option>
+              <option value="ORG-12">#CC1036 • Hi Charitable Foundation (Ultadanga - 700067)</option>
+            </optgroup>
+            <optgroup label="🟣 East Kolkata (Salt Lake, Kestopur, New Town)">
+              <option value="ORG-13">#CC1037 • Hat Baralei Bondhu NGO (Sector 2, Salt Lake - 700091)</option>
+              <option value="ORG-14">#CC1038 • Jagorani NGO (Prafulla Kanan, Kestopur - 700101)</option>
+              <option value="ORG-15">#CC1039 • Newtown Young India Social Hand (New Town - 700160)</option>
+            </optgroup>
+            <optgroup label="🟠 South Kolkata (Kalikapur, Bansdroni, Garia)">
+              <option value="ORG-16">#CC1040 • Feed India Movement (Kalikapur - 700078)</option>
+              <option value="ORG-17">#CC1041 • Dreams For Life Welfare (Bansdroni - 700070)</option>
+              <option value="ORG-18">#CC1042 • Abacus Welfare Society (Tentulberia, Garia - 700084)</option>
+            </optgroup>
+            <optgroup label="🟡 Citywide Kolkata Chapters">
+              <option value="ORG-19">#CC1043 • Robin Hood Army Kolkata (Citywide Hub)</option>
+              <option value="ORG-20">#CC1044 • FSSAI IFSA Share Food (State Registry - 700091)</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <!-- Quick Lookup by ID / Name -->
+      <form class="tracking-search-bar" onsubmit="handleSearchTrack(event)">
+        <input type="text" id="trackIdInput" class="tracking-search-input" placeholder="Search Donation ID (e.g. #CC1025) or NGO name..." value="#CC1025" required>
+        <button type="submit" class="btn btn-primary tracking-search-btn">Track Now →</button>
+      </form>
+
+      <!-- Quick Chips Filter -->
+      <div class="quick-track-chips">
+        <span style="font-size:0.8rem; color:var(--ink-soft); align-self:center; margin-right:4px;">Quick Zones:</span>
+        <span class="quick-chip active" onclick="selectChip('ORG-01')">📍 Dum Dum (#CC1025)</span>
+        <span class="quick-chip" onclick="selectChip('ORG-13')">📍 Salt Lake (#CC1037)</span>
+        <span class="quick-chip" onclick="selectChip('ORG-11')">📍 Phoolbagan (#CC1035)</span>
+        <span class="quick-chip" onclick="selectChip('ORG-10')">📍 The Food ATM (#CC1034)</span>
+        <span class="quick-chip" onclick="selectChip('ORG-15')">📍 New Town (#CC1039)</span>
+        <span class="quick-chip" onclick="selectChip('ORG-18')">📍 Garia (#CC1042)</span>
+        <span class="quick-chip" onclick="selectChip('ORG-19')">📍 Robin Hood Army (#CC1043)</span>
+      </div>
+
+      <!-- Tracking Box (Matches layout + Real Live Map) -->
+      <div class="tracking-box">
+        
+        <!-- ================= MAP SECTION ================= -->
+        <div class="tracking-map" id="mapWrapper" style="position:relative; min-height:480px; border-radius:18px; overflow:hidden;">
+          
+          <!-- Real Interactive Leaflet GPS Map Container -->
+          <div id="leafletMap"></div>
+
+          <!-- Fallback Stylized Graphic Illustration (Toggleable) -->
+          <div id="stylizedMap" style="display:none; position:absolute; inset:0; z-index:2; width:100%; height:100%; background:linear-gradient(135deg, #e8f1e9, #f6f1df);">
+            <div class="map-road road-one"></div>
+            <div class="map-road road-two"></div>
+            <div class="map-road road-three"></div>
+            <div class="delivery-route"></div>
+
+            <div class="map-marker donor-marker">
+              <div class="marker-pin">📍</div>
+              <div class="marker-label" id="stylizedPickupLabel">Donation Pickup</div>
+            </div>
+            <div class="map-marker driver-marker" id="driverMarker">
+              <div class="marker-pin">🛵</div>
+              <div class="marker-label" id="driverLabel">Rahul • Delivery Partner</div>
+            </div>
+            <div class="map-marker destination-marker">
+              <div class="marker-pin">🏠</div>
+              <div class="marker-label" id="shelterLabel">Helpp (Dum Dum)</div>
+            </div>
+          </div>
+
+          <!-- View Mode Switcher -->
+          <div class="map-mode-toggle">
+            <button type="button" class="map-mode-btn active" id="btnGpsMode" onclick="toggleMapMode('gps')">🗺️ Real Kolkata GPS</button>
+            <button type="button" class="map-mode-btn" id="btnGraphicMode" onclick="toggleMapMode('graphic')">🎨 Graphic View</button>
+          </div>
+
+          <!-- Map Bottom Floating Info Overlay -->
+          <div class="map-info" style="z-index: 1000; position: absolute; bottom: 14px; left: 14px; background: rgba(255,255,255,0.95); backdrop-filter: blur(6px); padding: 8px 14px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.12); border: 1px solid #e2e8f0;">
+            <strong id="liveStatusText" style="color: #15803d; font-size: 0.86rem; display: block;">🟢 Live GPS Tracking Active</strong>
+            <span id="liveCoordsText" style="font-size: 0.75rem; color: #64748b;">OpenStreetMap • Kolkata Metro Region</span>
+          </div>
+
+        </div>
+
+        <!-- ================= INFORMATION SECTION ================= -->
+        <div class="tracking-info">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <div class="tracking-status" id="pillStatus">
+                <span class="status-dot"></span>
+                <span id="pillStatusText">ON THE WAY</span>
+              </div>
+              <span id="displayZoneBadge" class="badge-zone badge-zone-north">North Zone</span>
+            </div>
+
+            <h3 id="displayDonationId" style="margin: 4px 0 6px; font-family: var(--font-display); font-size: 1.45rem;">Donation #CC1025</h3>
+            <p class="tracking-location" id="displayDonationDesc" style="color: var(--ink-soft); font-size: 0.88rem; margin: 0 0 16px;">
+              Surplus wedding feast • 65 meal boxes
+            </p>
+
+            <!-- Destination Shelter Info Card -->
+            <div style="background: #fafaf9; border: 1px solid #e7e5e4; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px;">
+              <div style="display:flex; align-items:center; gap:8px; margin-bottom:4px;">
+                <span style="font-size:1.1rem;">🏠</span>
+                <strong id="displayOrgName" style="color:var(--ink); font-size:0.92rem;">Helpp</strong>
+              </div>
+              <p id="displayOrgAddress" style="font-size:0.78rem; color:#57534e; margin:0 0 6px; line-height:1.4;">
+                86, Nalta Mahajati Rd, Rajbari, Dum Dum, Kolkata - 700028
+              </p>
+              <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.75rem;">
+                <span id="displayOrgFocus" style="color:#15803d; font-weight:600;">24-hr rapid pickup</span>
+                <a id="displayOrgLink" href="http://www.helpp.org.in/" target="_blank" rel="noopener noreferrer" style="color:#2563eb; text-decoration:underline;">Website ↗</a>
+              </div>
+            </div>
+
+            <!-- Driver Card -->
+            <div class="driver-card">
+              <div class="driver-avatar">🛵</div>
+              <div class="driver-details">
+                <strong id="displayDriverName">Rahul Mukherjee</strong>
+                <span>Volunteer Driver Partner (Hero Electric • WB-02-AK-4421)</span>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="tracking-stats">
+              <div class="tracking-stat">
+                <span>Estimated arrival</span>
+                <strong id="eta">14 min</strong>
+              </div>
+              <div class="tracking-stat">
+                <span>Distance</span>
+                <strong id="distance">3.6 km</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- Delivery Progress Steps -->
+          <div class="delivery-progress">
+            <div class="progress-line"></div>
+            <div class="progress-step completed" id="stepAccepted">
+              <div class="progress-dot"></div>
+              <strong>Donation accepted</strong>
+              <span id="timeAccepted">10:05 AM</span>
+            </div>
+            <div class="progress-step completed" id="stepAssigned">
+              <div class="progress-dot"></div>
+              <strong>Delivery partner assigned</strong>
+              <span id="timeAssigned">10:12 AM</span>
+            </div>
+            <div class="progress-step completed" id="stepCollected">
+              <div class="progress-dot"></div>
+              <strong>Donation collected</strong>
+              <span id="timeCollected">10:20 AM</span>
+            </div>
+            <div class="progress-step active" id="stepOnTheWay">
+              <div class="progress-dot"></div>
+              <strong>On the way</strong>
+              <span id="textOnTheWay">Rahul is travelling along Kolkata route</span>
+            </div>
+            <div class="progress-step" id="stepDelivered">
+              <div class="progress-dot"></div>
+              <strong>Delivered</strong>
+              <span id="textDelivered">Waiting for arrival at shelter</span>
+            </div>
+          </div>
+
+          <button class="btn btn-green track-button" id="simulateDelivery" type="button" onclick="startKolkataSimulation()">
+            Simulate Live Movement
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="care-footer">
+    <div class="footer-wave"></div>
+    <div class="footer-container">
+      <div class="footer-main">
+        <div class="footer-brand">
+          <div class="footer-brand-top">
+            <div class="footer-logo">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="60" aria-hidden="true">
+                <rect x="48" y="48" width="400" height="400" rx="92" fill="darkgreen"/>
+                <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M112 304 L145 291 C161 280 177 270 193 266 C208 262 220 264 232 271 C242 277 252 282 265 282 L301 282 C313 282 322 290 322 301 C322 312 313 321 301 321 L253 321 L296 327 C306 328 316 326 325 321 L386 286 C398 279 410 283 416 293 C422 303 419 315 409 322 L335 374 C321 384 305 390 288 390 L221 382 C208 380 196 375 185 369 L165 357 L112 370 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M112 304 L91 312 C83 315 79 323 81 332 L96 389 C99 400 109 406 119 402 L165 388 C174 385 179 375 176 366 L160 310 C157 300 146 296 137 299 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M193 302 C211 298 228 299 246 302 L301 302" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h2 style="color:white; margin:0; font-family:var(--font-display); font-size:1.4rem;">Care Connect</h2>
+              <p class="tagline" style="color:#a7f3d0; margin:4px 0 0; font-size:0.85rem;">Donate. Share. Deliver.</p>
+            </div>
+          </div>
+          <div class="title-line"></div>
+          <p class="brand-description" style="color:rgba(255,255,255,0.8); font-size:0.88rem; line-height:1.6;">
+            Connecting unused clothes and surplus food across 20 verified shelter partners in Kolkata.
+          </p>
+        </div>
+
+        <div class="footer-column">
+          <div class="footer-title">
+            <span class="footer-icon">↗</span>
+            <h3>Quick Links</h3>
+          </div>
+          <div class="title-line"></div>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="food-share.html">Food Share</a></li>
+            <li><a href="track.html">Track Live Delivery</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column">
+          <div class="footer-title">
+            <span class="footer-icon">♡</span>
+            <h3>Ways to Give</h3>
+          </div>
+          <div class="title-line"></div>
+          <ul>
+            <li><a href="donate-clothes.html">Donate Clothes</a></li>
+            <li><a href="food-share.html">Donate Food</a></li>
+            <li><a href="auth.html">Register Account</a></li>
+            <li><a href="contact.html">Partner as Shelter</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-column newsletter">
+          <div class="footer-title">
+            <span class="footer-icon">♧</span>
+            <h3>Stay Updated</h3>
+          </div>
+          <div class="title-line"></div>
+          <p style="color:rgba(255,255,255,0.8); font-size:0.88rem;">Get updates on donation drives across Kolkata.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="email" placeholder="Your email" required>
+            <button type="submit">→</button>
+          </form>
+          <p id="newsletterMessage" class="newsletter-message"></p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Care Connect Kolkata. All rights reserved.</p>
+        <p>Dummy College Project • Made with care for our community. <span class="heart">♥</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="toast-text"></span>
+  </div>
+
+  <!-- Real Kolkata Live Map Script -->
+  <script src="kolkataOrganizations.js"></script>
+  <script>
+    // 1. DATA: 20 Verified Kolkata Organizations
+    let orgsList = (typeof kolkataOrganizations !== 'undefined' && Array.isArray(kolkataOrganizations)) ? kolkataOrganizations : [
+      { id:"ORG-01", trackId:"#CC1025", name:"Helpp", zone:"North", pincode:"700028", address:"86, Nalta Mahajati Rd, Rajbari, Dum Dum, Kolkata - 700028", focus:"24-hour rapid pickup of surplus event food & distribution", website:"http://www.helpp.org.in/", lat:22.6340, lng:88.4230, phone:"+91 98301 23451", pickup:{ name:"Shree Venkatesh Banquet, Dum Dum", lat:22.6210, lng:88.4110 }, sample:"Surplus wedding feast • 65 meal boxes" },
+      { id:"ORG-02", trackId:"#CC1026", name:"Nabatara Foundation", zone:"North", pincode:"700028", address:"375, PK Guha Rd, Arabinda Sarani, Dum Dum, Kolkata - 700028", focus:"24-hour food and essentials for underprivileged families", website:"https://nabatarafoundation.org", lat:22.6410, lng:88.4250, phone:"+91 98302 34562", pickup:{ name:"Aminia Restaurant, Jessore Road", lat:22.6280, lng:88.4190 }, sample:"Cooked Biryani & Curry • 40 packets" },
+      { id:"ORG-03", trackId:"#CC1027", name:"Hope India Charitable Trust", zone:"North", pincode:"700065", address:"2, Sahid Dinesh Sarani, Durganagar, North Dumdum, Kolkata - 700065", focus:"Child nutrition, healthcare & community hunger relief", website:"https://hopeindiatrust.org", lat:22.6560, lng:88.4280, phone:"+91 98303 45673", pickup:{ name:"Haldiram Banquet, Teghoria", lat:22.6240, lng:88.4350 }, sample:"Roti, Sabzi & Dal • 55 meal boxes" },
+      { id:"ORG-04", trackId:"#CC1028", name:"Dreamer Trust", zone:"North", pincode:"700129", address:"Rani Park Road, Chowmatha, Madhyamgram, Kolkata - 700129", focus:"24-hour surplus food pickup and One Rupee Thali initiative", website:"http://www.dreamertrust.org/", lat:22.6950, lng:88.4520, phone:"+91 98304 56784", pickup:{ name:"Madhyamgram Canteen Hub", lat:22.6890, lng:88.4480 }, sample:"Cooked One Rupee Thali meals • 70 packs" },
+      { id:"ORG-05", trackId:"#CC1029", name:"Uday Utsab Foundation", zone:"North", pincode:"700079", address:"158/2, Motilal Colony, Rajbari, Dum Dum, Kolkata - 700079", focus:"Scheduled community meal distribution drives for the needy", website:"https://udayutsab.org", lat:22.6280, lng:88.4290, phone:"+91 98305 67895", pickup:{ name:"Airport Gate 1 Catering", lat:22.6420, lng:88.4380 }, sample:"Vegetable Khichdi & Papad • 45 boxes" },
+      { id:"ORG-06", trackId:"#CC1030", name:"Rescue And Relief Foundation", zone:"North", pincode:"700074", address:"1st Floor, 158, Dum Dum Rd, Ghosh Para, Dum Dum, Kolkata - 700074", focus:"Cooked food and emergency relief kits for urban poor", website:"https://rescueandrelieffoundation.org", lat:22.6220, lng:88.3960, phone:"+91 98306 78906", pickup:{ name:"Dum Dum Cantonment Kitchen", lat:22.6310, lng:88.4060 }, sample:"Dal, Rice & Mixed Sabzi • 50 meals" },
+      { id:"ORG-07", trackId:"#CC1031", name:"Sujata Child NGO", zone:"North", pincode:"700037", address:"15, RG Kar Rd, Belgachia, Kolkata - 700037", focus:"Daily evening surplus food drop-offs (5:00 PM – 8:00 PM)", website:"https://sujatachildngo.org", lat:22.6040, lng:88.3780, phone:"+91 98307 89017", pickup:{ name:"Shyambazar Sweet & Snack Centre", lat:22.6010, lng:88.3710 }, sample:"Nutritious snacks & milk • 40 child servings" },
+      { id:"ORG-08", trackId:"#CC1032", name:"Adyapeath Mandir", zone:"North", pincode:"700076", address:"50, DD Mondal Ghat Rd, Dakshineswar, Kolkata - 700076", focus:"Daily mass meal service for 300–500 sadhus & destitute", website:"https://adyapeath.org", lat:22.6580, lng:88.3610, phone:"+91 98308 90128", pickup:{ name:"Belgharia Community Canteen", lat:22.6640, lng:88.3810 }, sample:"Temple Prasad & Khichuri • 80 thalis" },
+      { id:"ORG-09", trackId:"#CC1033", name:"Humanity Kolkata", zone:"Central", pincode:"700014", address:"46P, H/6, Gorachand Rd, Beniapukur, Kolkata - 700014", focus:"24-hour weekly cooked meal and ration drives", website:"https://humanitykolkata.org", lat:22.5440, lng:88.3680, phone:"+91 98309 01239", pickup:{ name:"Park Circus Caterers", lat:22.5390, lng:88.3650 }, sample:"Cooked Biryani & Chawal • 50 meal boxes" },
+      { id:"ORG-10", trackId:"#CC1034", name:"The Food ATM", zone:"Central", pincode:"700014", address:"34, CIT Rd, Beniapukur, Kolkata - 700014", focus:"Public community refrigerator and mobile food distribution van", website:"https://thefoodatm.org", lat:22.5480, lng:88.3710, phone:"+91 98310 12340", pickup:{ name:"Moulali Community Hall", lat:22.5560, lng:88.3690 }, sample:"Packaged food & bread • 60 items" },
+      { id:"ORG-11", trackId:"#CC1035", name:"Kankurgachi Deshoprem Welfare", zone:"Central", pincode:"700054", address:"P-342 A, CIT Rd, Phoolbagan, Kankurgachi, Kolkata - 700054", focus:"Dry ration kits and community feeding programs", website:"https://www.kankurgachideshopremwelfaresociety.org/", lat:22.5740, lng:88.3890, phone:"+91 98311 23451", pickup:{ name:"Kankurgachi Marriage Hall", lat:22.5710, lng:88.3840 }, sample:"Khichdi & Roti Thalis • 65 meals" },
+      { id:"ORG-12", trackId:"#CC1036", name:"Hi Charitable Foundation", zone:"Central", pincode:"700067", address:"11B, Gorapada Sarkar Ln, Ultadanga, Kolkata - 700067", focus:"Daily food and essential item collection drives", website:"https://hicharitablefoundation.org", lat:22.5920, lng:88.3850, phone:"+91 98312 34562", pickup:{ name:"Ultadanga Station Canteen", lat:22.5900, lng:88.3790 }, sample:"Puri Sabzi & Roti • 40 packets" },
+      { id:"ORG-13", trackId:"#CC1037", name:"Hat Baralei Bondhu NGO", zone:"East", pincode:"700091", address:"BK 216, BK Block, Sector 2, Bidhannagar, Kolkata - 700091", focus:"24-hour event food rescue and old-age home food aid", website:"http://www.hbbindia.org/", lat:22.5870, lng:88.4210, phone:"+91 98313 45673", pickup:{ name:"Sector V Corporate Park Canteen", lat:22.5800, lng:88.4370 }, sample:"Corporate Buffet Meals • 60 thalis" },
+      { id:"ORG-14", trackId:"#CC1038", name:"Jagorani NGO", zone:"East", pincode:"700101", address:"G-1, SS Heights, AC-130, Prafulla Kanan, Kestopur, Kolkata - 700101", focus:"Citywide volunteer doorstep surplus food pickup", website:"https://www.jagorani.org/", lat:22.5960, lng:88.4290, phone:"+91 98314 56784", pickup:{ name:"VIP Road Wedding Hall", lat:22.6020, lng:88.4210 }, sample:"Surplus wedding dinner • 55 boxes" },
+      { id:"ORG-15", trackId:"#CC1039", name:"Newtown Young India Social Hand", zone:"East", pincode:"700160", address:"Canal Bank Rd, Chakpachuria, New Town, Kolkata - 700160", focus:"Daily child and women nutrition programs in New Town", website:"https://youngindiasocialhand.org", lat:22.5620, lng:88.4720, phone:"+91 98315 67895", pickup:{ name:"Eco Space Tech Canteen", lat:22.5830, lng:88.4750 }, sample:"Healthy thalis & milk • 45 boxes" },
+      { id:"ORG-16", trackId:"#CC1040", name:"Feed India Movement", zone:"South", pincode:"700078", address:"18/3 Kalikapur Road, Survey Park, Kalikapur, Kolkata - 700078", focus:"Meals and fruit for hospital patients and needy on EM Bypass", website:"https://feedindiamovement.org", lat:22.4980, lng:88.3960, phone:"+91 98316 78906", pickup:{ name:"Ruby Hospital Area Canteen", lat:22.5120, lng:88.4010 }, sample:"Hot khichdi, sabzi & fruits • 60 servings" },
+      { id:"ORG-17", trackId:"#CC1041", name:"Dreams For Life Welfare", zone:"South", pincode:"700070", address:"3, Vidyasagar Park, 1st Lane, Bansdroni, Kolkata - 700070", focus:"Daily food and clothing drop-offs (9 AM – 5 PM)", website:"https://dreamsforlifewelfare.org", lat:22.4760, lng:88.3580, phone:"+91 98317 89017", pickup:{ name:"Tollygunge Catering", lat:22.4920, lng:88.3470 }, sample:"Clothes & Cooked Meals • 35 care bags" },
+      { id:"ORG-18", trackId:"#CC1042", name:"Abacus Welfare Society", zone:"South", pincode:"700084", address:"Garia Station Rd, Tentulberia, Garia, Kolkata - 700084", focus:"24-hour food and relief acceptance (Mon–Sat)", website:"https://abacuswelfare.org", lat:22.4620, lng:88.3920, phone:"+91 98318 90128", pickup:{ name:"Garia Community Centre", lat:22.4710, lng:88.3840 }, sample:"Vegetarian Meals & Milk • 40 thalis" },
+      { id:"ORG-19", trackId:"#CC1043", name:"Robin Hood Army Kolkata", zone:"Citywide", pincode:"700016", address:"Park Street & Central Kolkata Volunteer Hub", focus:"Zero-funds volunteer surplus food recovery chapters", website:"https://robinhoodarmy.com/", lat:22.5530, lng:88.3520, phone:"+91 98319 01239", pickup:{ name:"Park Street Restaurant Hub", lat:22.5510, lng:88.3510 }, sample:"Restaurant Surplus Meals • 100 meal boxes" },
+      { id:"ORG-20", trackId:"#CC1044", name:"FSSAI IFSA Share Food", zone:"Citywide", pincode:"700091", address:"Salt Lake Sector 1, State Food Recovery Network", focus:"Government-verified food recovery network for dummy college project", website:"https://fssai.gov.in/sharefood", lat:22.5850, lng:88.4100, phone:"+91 98320 12340", pickup:{ name:"Central Food Depot, Ultadanga", lat:22.5900, lng:88.3950 }, sample:"Certified packaged nutritious rations • 120 kits" }
+    ];
+
+    // Clean 3-Marker Leaflet Map state variables (NO 20 markers cluttering map)
+    let map = null;
+    let pickupMarker = null;
+    let driverMarkerLeaflet = null;
+    let shelterMarkerLeaflet = null;
+    let routePolyline = null;
+    let simInterval = null;
+    let currentOrg = orgsList[0];
+    let isSimulating = false;
+    let activeManualDonation = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check for any persisted manual donation from donor form
+      try {
+        const saved = localStorage.getItem('careconnect_manual_donation');
+        if (saved) {
+          activeManualDonation = JSON.parse(saved);
+          const match = orgsList.find(o => o.id === activeManualDonation.shelterId);
+          if (match) currentOrg = match;
+          const selector = document.getElementById('orgSelector');
+          if (selector && match) selector.value = match.id;
+        }
+      } catch (e) {}
+
+      initLeafletMap();
+    });
+
+    // 2. Initialize Leaflet Map (Shows ONLY 3 points: Pickup -> Driver -> Shelter)
+    function initLeafletMap() {
+      if (map) return;
+      const mapContainer = document.getElementById('leafletMap');
+      if (!mapContainer) return;
+
+      const kolkataCenter = [currentOrg.lat || 22.5850, currentOrg.lng || 88.4100];
+      map = L.map('leafletMap', {
+        center: kolkataCenter,
+        zoom: 13,
+        zoomControl: true,
+        scrollWheelZoom: true
+      });
+
+      // OpenStreetMap Tile Layer
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors | Care Connect Kolkata'
+      }).addTo(map);
+
+      // Render ONLY the 3-point route for current donation (No 20 pins!)
+      loadOrganizationOnMap(currentOrg, activeManualDonation);
+    }
+
+    // 3. Load Single Donation Route & Clean 3-Marker Map
+    function loadOrganizationOnMap(org, manualDonation) {
+      if (!map) return;
+      currentOrg = org;
+      if (manualDonation) {
+        activeManualDonation = manualDonation;
+      }
+
+      // Stop any running simulation
+      if (simInterval) clearInterval(simInterval);
+      isSimulating = false;
+      const simBtn = document.getElementById('simulateDelivery');
+      if (simBtn) simBtn.textContent = "Simulate Live Movement";
+
+      const shelterCoord = [org.lat, org.lng];
+      let pickupCoord;
+      let pickupTitle = (org.pickup && org.pickup.name) || (org.pickupLocation && org.pickupLocation.name) || 'Kolkata Donor Hub';
+      let pickupAddress = org.address;
+      let donationTitle = org.sample || org.sampleItems || 'Surplus Food Donation';
+      let donationTrackId = org.trackId;
+
+      if (activeManualDonation) {
+        donationTrackId = activeManualDonation.trackId || org.trackId;
+        donationTitle = `${activeManualDonation.title} • ${activeManualDonation.quantity}`;
+        pickupTitle = activeManualDonation.donorName || 'Manual Food Donor';
+        pickupAddress = activeManualDonation.address || 'Pickup Address';
+        pickupCoord = [org.lat - 0.021, org.lng - 0.017];
+      } else {
+        pickupCoord = (org.pickup && [org.pickup.lat, org.pickup.lng]) || 
+                      (org.pickupLocation && [org.pickupLocation.lat, org.pickupLocation.lng]) || 
+                      [22.6210, 88.4110];
+      }
+
+      // Interpolate driver halfway along route
+      const driverCoord = [
+        pickupCoord[0] + (shelterCoord[0] - pickupCoord[0]) * 0.45,
+        pickupCoord[1] + (shelterCoord[1] - pickupCoord[1]) * 0.45
+      ];
+
+      // Remove existing markers & polyline to maintain clean 3-marker map
+      if (pickupMarker) map.removeLayer(pickupMarker);
+      if (driverMarkerLeaflet) map.removeLayer(driverMarkerLeaflet);
+      if (shelterMarkerLeaflet) map.removeLayer(shelterMarkerLeaflet);
+      if (routePolyline) map.removeLayer(routePolyline);
+
+      // Create Custom Marker HTML Icons
+      const pickupIcon = L.divIcon({
+        className: 'leaflet-custom-marker',
+        html: `<div class="marker-bubble pickup">📍 <span>${escapeHtml(pickupTitle)}</span></div>`,
+        iconSize: [120, 32],
+        iconAnchor: [60, 16]
+      });
+
+      const driverIcon = L.divIcon({
+        className: 'leaflet-custom-marker',
+        html: `<div class="marker-bubble driver">🛵 <span>Rahul (Partner)</span></div>`,
+        iconSize: [120, 32],
+        iconAnchor: [60, 16]
+      });
+
+      const shelterIcon = L.divIcon({
+        className: 'leaflet-custom-marker',
+        html: `<div class="marker-bubble shelter">🏠 <span>${escapeHtml(org.name)}</span></div>`,
+        iconSize: [120, 32],
+        iconAnchor: [60, 16]
+      });
+
+      // Add ONLY 3 Clean Markers
+      pickupMarker = L.marker(pickupCoord, { icon: pickupIcon }).addTo(map)
+        .bindPopup(`<strong>📍 Donation Pickup Point</strong><br><strong>${escapeHtml(pickupTitle)}</strong><br><span style="font-size:0.8rem; color:#64748b;">${escapeHtml(pickupAddress)}</span>`);
+
+      driverMarkerLeaflet = L.marker(driverCoord, { icon: driverIcon }).addTo(map)
+        .bindPopup(`<strong>🛵 Delivery Partner: Rahul Mukherjee</strong><br>Hero Electric (WB-02-AK-4421)<br>Status: On the way with ${escapeHtml(donationTitle)}`);
+
+      shelterMarkerLeaflet = L.marker(shelterCoord, { icon: shelterIcon }).addTo(map)
+        .bindPopup(`<strong>🏠 Destination Shelter: ${escapeHtml(org.name)}</strong><br><span style="font-size:0.8rem; color:#64748b;">${escapeHtml(org.address)}</span><br><p style="color:#15803d; font-size:0.8rem; margin:4px 0;"><strong>Focus:</strong> ${escapeHtml(org.focus)}</p><a href="${escapeHtml(org.website)}" target="_blank" style="color:#2563eb; font-size:0.78rem;">Official Website ↗</a>`);
+
+      // Draw Green Route Line connecting only this pickup -> driver -> shelter
+      const routeCoords = [pickupCoord, driverCoord, shelterCoord];
+      routePolyline = L.polyline(routeCoords, {
+        color: '#15803d',
+        weight: 4,
+        dashArray: '8, 8',
+        opacity: 0.95
+      }).addTo(map);
+
+      // Fit map view to encompass pickup and shelter
+      const bounds = L.latLngBounds([pickupCoord, shelterCoord]);
+      map.fitBounds(bounds, { padding: [70, 70], maxZoom: 14 });
+
+      // Update UI Panels
+      document.getElementById('displayDonationId').textContent = `Donation ${donationTrackId}`;
+      document.getElementById('displayDonationDesc').textContent = donationTitle;
+      document.getElementById('displayShelterName').textContent = org.name;
+      document.getElementById('displayShelterAddress').textContent = org.address;
+      document.getElementById('displayShelterFocus').textContent = org.focus;
+      document.getElementById('displayShelterPhone').textContent = `📞 ${org.phone || '+91 98301 23451'}`;
+      document.getElementById('displayShelterWeb').href = org.website || '#';
+      document.getElementById('liveCoordsText').textContent = `GPS: ${org.lat.toFixed(4)}°N, ${org.lng.toFixed(4)}°E • PIN: ${org.pincode}`;
+
+      const zoneBadge = document.getElementById('badgeOrgZone');
+      if (zoneBadge) {
+        zoneBadge.className = `badge-zone badge-zone-${org.zone.toLowerCase()}`;
+        zoneBadge.textContent = `${org.zone.toUpperCase()} ZONE`;
+      }
+
+      const graphicShelter = document.getElementById('shelterLabel');
+      if (graphicShelter) graphicShelter.textContent = `${org.name} (${org.zone})`;
+      const graphicPickup = document.getElementById('stylizedPickupLabel');
+      if (graphicPickup) graphicPickup.textContent = pickupTitle;
+
+      // Update sync on search dropdown
+      const select = document.getElementById('orgSelector');
+      if (select && select.value !== org.id) select.value = org.id;
+    }
+
+    // 4. Select Organization from Dropdown
+    function onSelectOrganization(orgId) {
+      const match = orgsList.find(o => o.id === orgId);
+      if (match) {
+        const select = document.getElementById('orgSelector');
+        if (select) select.value = match.id;
+        const searchInput = document.getElementById('trackIdInput');
+        if (searchInput) searchInput.value = match.trackId;
+        loadOrganizationOnMap(match, activeManualDonation);
+        showToast(`Tracking route updated to: ${match.name}`);
+      }
+    }
+
+    // 5. Select Chip
+    function selectChip(orgId) {
+      document.querySelectorAll('.quick-chip').forEach(c => c.classList.remove('active'));
+      const select = document.getElementById('orgSelector');
+      if (select) select.value = orgId;
+      onSelectOrganization(orgId);
+    }
+
+    // 6. Handle Search Bar submit
+    function handleSearchTrack(e) {
+      if (e && e.preventDefault) e.preventDefault();
+      const query = (document.getElementById('trackIdInput').value || '').trim().toLowerCase();
+
+      const found = orgsList.find(o => 
+        o.trackId.toLowerCase() === query || 
+        o.name.toLowerCase().includes(query) ||
+        o.address.toLowerCase().includes(query) ||
+        o.pincode.includes(query) ||
+        o.zone.toLowerCase() === query
+      );
+
+      if (found) {
+        const select = document.getElementById('orgSelector');
+        if (select) select.value = found.id;
+        loadOrganizationOnMap(found, activeManualDonation);
+        showToast(`Found: ${found.name} (${found.trackId})`);
+      } else {
+        showToast(`Query "${query}" not found. Showing ${currentOrg.name}`);
+      }
+    }
+
+    // 7. View Mode Toggle (GPS vs Graphic)
+    function toggleMapMode(mode) {
+      const btnGps = document.getElementById('btnGpsMode');
+      const btnGraphic = document.getElementById('btnGraphicMode');
+      const mapLeaflet = document.getElementById('leafletMap');
+      const mapGraphic = document.getElementById('stylizedMap');
+
+      if (mode === 'graphic') {
+        btnGps.classList.remove('active');
+        btnGraphic.classList.add('active');
+        mapLeaflet.style.display = 'none';
+        mapGraphic.style.display = 'block';
+      } else {
+        btnGraphic.classList.remove('active');
+        btnGps.classList.add('active');
+        mapGraphic.style.display = 'none';
+        mapLeaflet.style.display = 'block';
+        if (map) map.invalidateSize();
+      }
+    }
+
+    // 8. Live Movement Simulation along Single Route
+    function startOrStopSimulation() {
+      const btn = document.getElementById('simulateDelivery');
+
+      if (isSimulating) {
+        clearInterval(simInterval);
+        isSimulating = false;
+        btn.textContent = "Simulate Live Movement";
+        showToast("Simulation paused.");
+        return;
+      }
+
+      isSimulating = true;
+      btn.textContent = "⏸ Pause Simulation";
+      showToast(`Simulating delivery to ${currentOrg.name}...`);
+
+      let progress = 0.45;
+      const shelterCoord = [currentOrg.lat, currentOrg.lng];
+      let pickupCoord;
+      if (activeManualDonation) {
+        pickupCoord = [currentOrg.lat - 0.021, currentOrg.lng - 0.017];
+      } else {
+        pickupCoord = (currentOrg.pickup && [currentOrg.pickup.lat, currentOrg.pickup.lng]) || 
+                      (currentOrg.pickupLocation && [currentOrg.pickupLocation.lat, currentOrg.pickupLocation.lng]) || 
+                      [22.6210, 88.4110];
+      }
+
+      simInterval = setInterval(() => {
+        progress += 0.04;
+
+        if (progress >= 1.0) {
+          progress = 1.0;
+          clearInterval(simInterval);
+          isSimulating = false;
+          btn.textContent = "✓ Completed • Restart";
+
+          document.getElementById('stepOnTheWay').classList.remove('active');
+          document.getElementById('stepOnTheWay').classList.add('completed');
+          document.getElementById('stepDelivered').classList.add('completed');
+          document.getElementById('pillStatus').textContent = "DELIVERED";
+          document.getElementById('pillStatus').style.background = "#dcfce7";
+          document.getElementById('pillStatus').style.color = "#15803d";
+          document.getElementById('eta').textContent = "0 min";
+          document.getElementById('distance').textContent = "0.0 km";
+
+          if (driverMarkerLeaflet) {
+            driverMarkerLeaflet.setLatLng(shelterCoord);
+            driverMarkerLeaflet.bindPopup(`<strong>✓ Delivered Successfully!</strong><br>Handed over to ${currentOrg.name}.`).openPopup();
+          }
+
+          showToast(`🎉 Donation delivered successfully to ${currentOrg.name}!`);
+
+          setTimeout(() => {
+            loadOrganizationOnMap(currentOrg, activeManualDonation);
+          }, 5000);
+
+          return;
+        }
+
+        const currentLat = pickupCoord[0] + (shelterCoord[0] - pickupCoord[0]) * progress;
+        const currentLng = pickupCoord[1] + (shelterCoord[1] - pickupCoord[1]) * progress;
+
+        if (driverMarkerLeaflet) {
+          driverMarkerLeaflet.setLatLng([currentLat, currentLng]);
+        }
+
+        const remainingKm = ((1 - progress) * 4.2).toFixed(1);
+        const remainingEta = Math.max(1, Math.round((1 - progress) * 18));
+        document.getElementById('distance').textContent = `${remainingKm} km`;
+        document.getElementById('eta').textContent = `${remainingEta} min`;
+        document.getElementById('liveCoordsText').textContent = `GPS: ${currentLat.toFixed(4)}°N, ${currentLng.toFixed(4)}°E • PIN: ${currentOrg.pincode}`;
+      }, 500);
+    }
+
+    // Helper: Toast message
+    function showToast(msg) {
+      let toast = document.querySelector('.toast');
+      if (!toast) return;
+      toast.querySelector('.toast-text').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+  <script src="main_careconnect.js"></script>
+</body>
+</html>

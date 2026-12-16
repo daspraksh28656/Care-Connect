@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Care Connect</title>
+  <meta name="description" content="Care Connect Administrator Control Center: Manage users, volunteer drivers, and community food dispatch.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style_careconnect.css">
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="48" height="48" aria-hidden="true">
+            <!-- Green rounded-square background -->
+            <rect x="48" y="48" width="400" height="400" rx="92" fill="darkgreen"/>
+            <!-- Heart -->
+            <path d="M256 266 C245 255 190 211 190 170 C190 145 207 128 230 128 C242 128 253 134 256 146 C263 134 273 128 286 128 C309 128 326 145 326 170 C326 211 270 255 256 266 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Open hand -->
+            <path d="M112 304 L145 291 C161 280 177 270 193 266 C208 262 220 264 232 271 C242 277 252 282 265 282 L301 282 C313 282 322 290 322 301 C322 312 313 321 301 321 L253 321 L296 327 C306 328 316 326 325 321 L386 286 C398 279 410 283 416 293 C422 303 419 315 409 322 L335 374 C321 384 305 390 288 390 L221 382 C208 380 196 375 185 369 L165 357 L112 370 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Wrist / sleeve -->
+            <path d="M112 304 L91 312 C83 315 79 323 81 332 L96 389 C99 400 109 406 119 402 L165 388 C174 385 179 375 176 366 L160 310 C157 300 146 296 137 299 Z" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Palm/finger detail -->
+            <path d="M193 302 C211 298 228 299 246 302 L301 302" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text"><strong>Care Connect</strong><span>Donate. Share. Deliver.</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="how-it-works.html">How It Works</a>
+        <a href="food-share.html">Food Share</a>
+        <a href="track.html" class="nav-auth-track-link">Track</a>
+        <a href="contact.html">Contact Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="food-diet-badge status-in-transit" style="padding:4px 14px;">🟣 Master Admin</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO HEADER ============ -->
+  <section class="auth-hero" style="padding: 36px 0 20px;">
+    <div class="container">
+      <div style="display:inline-flex; align-items:center; gap:8px; margin-bottom:12px;">
+        <span class="food-diet-badge status-in-transit" style="font-size:0.85rem; padding:4px 14px;">Administrator Control Center</span>
+        <span class="food-status-badge status-available">SYSTEM OPERATIONAL</span>
+      </div>
+      <h1>Care Connect Admin Dashboard</h1>
+      <p style="margin: 0;">Unified management of user accounts, volunteer network dispatch, and community food logistics.</p>
+    </div>
+  </section>
+
+  <!-- ============ MAIN CONTENT ============ -->
+  <main class="container" style="padding-bottom: 80px;">
+
+    <!-- 1. ADMIN METRICS -->
+    <div class="admin-stats-grid" style="margin-bottom: 32px;">
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-purple">👥</div>
+        <div class="admin-stat-info">
+          <h5 id="statUsers">0</h5>
+          <p>Total Registered Users</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-green">🍱</div>
+        <div class="admin-stat-info">
+          <h5 id="statMeals">0</h5>
+          <p>Meals Distributed</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-blue">🚗</div>
+        <div class="admin-stat-info">
+          <h5 id="statVolunteers">0</h5>
+          <p>Volunteers & Drivers</p>
+        </div>
+      </div>
+      <div class="admin-stat-card">
+        <div class="admin-stat-icon icon-orange">⏱️</div>
+        <div class="admin-stat-info">
+          <h5 id="statPending">0</h5>
+          <p>Pending User Approvals</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. ADMIN TABS (USERS, VOLUNTEERS, FOOD DISPATCH) -->
+    <div style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;">
+      <div class="role-switcher">
+        <button class="role-tab active" id="btnTabUsers" onclick="switchAdminView('users')">
+          👥 Registered Users (<span id="tabCountUsers">0</span>)
+        </button>
+        <button class="role-tab" id="btnTabVolunteers" onclick="switchAdminView('volunteers')">
+          🚗 Volunteer Network (<span id="tabCountVolunteers">0</span>)
+        </button>
+        <button class="role-tab" id="btnTabFood" onclick="switchAdminView('food')">
+          🍱 Food Distribution (<span id="tabCountFood">0</span>)
+        </button>
+      </div>
+
+      <div style="display:flex; gap:8px;">
+        <a href="donor-dashboard.html" class="btn btn-outline btn-sm">Donor View →</a>
+        <a href="user-dashboard.html" class="btn btn-outline btn-sm">Shelter View →</a>
+        <a href="volunteer-dashboard.html" class="btn btn-outline btn-sm">Driver View →</a>
+      </div>
+    </div>
+
+    <!-- ==============================================
+         TAB 1: USERS DIRECTORY (STATUS-WISE)
+         ============================================== -->
+    <section id="viewUsers" class="food-card-box" style="padding: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.3rem;">Registered Users Directory (Status-Wise Control)</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">
+            Verify new canteens and shelters, manage account activation, and suspend accounts.
+          </p>
+        </div>
+
+        <div class="user-filter-tabs" style="margin-bottom:0;">
+          <button class="filter-pill active" onclick="filterUsers('all', this)">All</button>
+          <button class="filter-pill" onclick="filterUsers('active', this)">🟢 Active</button>
+          <button class="filter-pill" onclick="filterUsers('pending', this)">🟡 Pending</button>
+          <button class="filter-pill" onclick="filterUsers('suspended', this)">🔴 Suspended</button>
+        </div>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>User Name & Email</th>
+              <th>Account Role</th>
+              <th>Organization</th>
+              <th>Status</th>
+              <th>Registered Date</th>
+              <th>Status Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminUsersTableBody">
+            <tr><td colspan="6" style="text-align:center; padding:32px;">Loading registered users...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         TAB 2: VOLUNTEERS DIRECTORY
+         ============================================== -->
+    <section id="viewVolunteers" class="food-card-box" style="padding: 28px; display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.3rem;">Volunteer & Driver Network</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">
+            All community volunteers available for collecting food from kitchens and dropping off at shelters.
+          </p>
+        </div>
+        <button onclick="loadAdminVolunteers()" class="btn btn-outline btn-sm">↻ Refresh Volunteers</button>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Volunteer Name</th>
+              <th>Phone / WhatsApp</th>
+              <th>Email</th>
+              <th>City / Area</th>
+              <th>Role Preference</th>
+              <th>Availability</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminVolunteersTableBody">
+            <tr><td colspan="7" style="text-align:center; padding:32px;">Loading volunteers...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==============================================
+         TAB 3: FOOD DISTRIBUTION & DISPATCH
+         ============================================== -->
+    <section id="viewFood" class="food-card-box" style="padding: 28px; display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 14px;">
+        <div>
+          <h3 style="margin: 0; font-size: 1.3rem;">Live Food Distribution & Dispatch Logistics</h3>
+          <p style="margin: 4px 0 0; font-size: 0.88rem; color: var(--ink-soft);">
+            Assign volunteer drivers to pending food requests, update transit, and mark delivered.
+          </p>
+        </div>
+        <button onclick="loadAdminFood()" class="btn btn-outline btn-sm">↻ Refresh Food</button>
+      </div>
+
+      <div class="admin-table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Food Item & Diet</th>
+              <th>Quantity / Servings</th>
+              <th>Donor Kitchen</th>
+              <th>Recipient Shelter</th>
+              <th>Status</th>
+              <th>Assigned Volunteer</th>
+              <th>Dispatch Actions</th>
+            </tr>
+          </thead>
+          <tbody id="adminFoodTableBody">
+            <tr><td colspan="7" style="text-align:center; padding:32px;">Loading food items...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ ASSIGN DRIVER MODAL ============ -->
+  <div class="cc-modal-backdrop" id="assignModal">
+    <div class="cc-modal-box">
+      <div class="cc-modal-header">
+        <h3 style="margin: 0; font-size: 1.25rem;">Dispatch Volunteer Driver</h3>
+        <button class="cc-modal-close" onclick="closeAssignModal()" aria-label="Close modal">×</button>
+      </div>
+
+      <p style="font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 18px;">
+        Assign a volunteer to collect food from the donor kitchen and deliver to the recipient shelter.
+      </p>
+
+      <form id="assignForm">
+        <input type="hidden" id="assignFoodId">
+
+        <div class="form-group">
+          <label class="form-label" for="volunteerSelect">Volunteer Driver Name *</label>
+          <select id="volunteerSelect" class="form-select" onchange="onVolunteerSelectChange(this)" required>
+            <option value="">-- Select Volunteer from Database --</option>
+          </select>
+        </div>
+
+        <div class="form-group" id="customVolunteerGroup" style="display: none;">
+          <label class="form-label" for="volunteerName">Custom Volunteer Driver Name *</label>
+          <input type="text" id="volunteerName" class="form-input" placeholder="e.g. Rahul Mukherjee">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="volunteerPhone">Volunteer Contact Phone *</label>
+          <input type="tel" id="volunteerPhone" class="form-input" placeholder="e.g. +91 98311 00223" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="volunteerVehicle">Vehicle / Transport Details</label>
+          <input type="text" id="volunteerVehicle" class="form-input" placeholder="e.g. Maruti Eeco (WB-02-AK-4411) / Scooter">
+        </div>
+
+        <div style="display: flex; gap: 12px; margin-top: 20px;">
+          <button type="button" class="btn btn-outline" style="flex: 1; justify-content: center;" onclick="closeAssignModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="flex: 2; justify-content: center; background: var(--purple-600);">
+            Assign & Dispatch Driver →
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast notification component -->
+  <div class="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="toast-text"></span>
+  </div>
+
+  <!-- ============ JAVASCRIPT ============ -->
+  <script>
+    let allUsersCache = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadAdminUsers();
+      loadAdminVolunteers();
+      loadAdminFood();
+      initAssignForm();
+    });
+
+    // 1. Switch Admin Tab View
+    function switchAdminView(tab) {
+      ['users', 'volunteers', 'food'].forEach(t => {
+        const view = document.getElementById(`view${capitalize(t)}`);
+        const btn = document.getElementById(`btnTab${capitalize(t)}`);
+        if (view) view.style.display = (t === tab) ? 'block' : 'none';
+        if (btn) btn.classList.toggle('active', t === tab);
+      });
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    // 2. Load and Manage Users
+    async function loadAdminUsers() {
+      const tbody = document.getElementById('adminUsersTableBody');
+      try {
+        const res = await fetch('/api/users');
+        const data = await res.json();
+        if (data.success && data.users) {
+          allUsersCache = data.users;
+          document.getElementById('statUsers').textContent = allUsersCache.length;
+          document.getElementById('tabCountUsers').textContent = allUsersCache.length;
+          document.getElementById('statPending').textContent = data.counts?.pending || 0;
+          renderUsersTable(allUsersCache);
+        }
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#b91c1c;">Failed to load users.</td></tr>`;
+      }
+    }
+
+    function filterUsers(status, btn) {
+      document.querySelectorAll('.user-filter-tabs .filter-pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      if (status === 'all') renderUsersTable(allUsersCache);
+      else renderUsersTable(allUsersCache.filter(u => u.status === status));
+    }
+
+    function renderUsersTable(users) {
+      const tbody = document.getElementById('adminUsersTableBody');
+      if (!users || users.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--ink-soft);">No users in this category.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = users.map(u => `
+        <tr>
+          <td>
+            <strong>${escapeHtml(u.name)}</strong>
+            <div style="font-size:0.75rem; color:var(--ink-soft);">${escapeHtml(u.email)}</div>
+            <div style="font-size:0.72rem; color:var(--ink-soft);">${escapeHtml(u.phone || '')}</div>
+          </td>
+          <td>
+            <span class="food-diet-badge ${u.role === 'admin' ? 'status-in-transit' : u.role === 'user' ? 'status-assigned' : 'veg'}" style="font-size:0.72rem; padding:2px 8px;">
+              ${u.role.toUpperCase()}
+            </span>
+          </td>
+          <td>
+            <strong>${escapeHtml(u.organization || 'Individual')}</strong>
+            <div style="font-size:0.75rem; color:var(--ink-soft);">${escapeHtml(u.city || '')}</div>
+          </td>
+          <td>
+            <span class="food-status-badge status-badge-${u.status}">${u.status.toUpperCase()}</span>
+          </td>
+          <td style="font-size:0.82rem; color:var(--ink-soft);">
+            ${u.createdAt ? new Date(u.createdAt).toLocaleDateString() : 'Recent'}
+          </td>
+          <td>
+            <div class="action-btn-group">
+              ${u.status === 'pending' ? `<button class="btn-action btn-action-deliver" onclick="changeUserStatus('${u._id}', 'active')">✓ Approve</button>` : ''}
+              ${u.status === 'active' ? `<button class="btn-action" style="background:#fee2e2; color:#991b1b;" onclick="changeUserStatus('${u._id}', 'suspended')">Suspend</button>` : ''}
+              ${u.status === 'suspended' ? `<button class="btn-action btn-action-deliver" onclick="changeUserStatus('${u._id}', 'active')">Reactivate</button>` : ''}
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function changeUserStatus(userId, newStatus) {
+      try {
+        const res = await fetch(`/api/users/${userId}/status`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast(data.message);
+          loadAdminUsers();
+        }
+      } catch (err) {
+        showToast('Error: ' + err.message);
+      }
+    }
+
+    // 3. Load Volunteers
+    async function loadAdminVolunteers() {
+      const tbody = document.getElementById('adminVolunteersTableBody');
+      try {
+        const res = await fetch('/api/volunteers');
+        const data = await res.json();
+        if (data.success && data.volunteers) {
+          document.getElementById('statVolunteers').textContent = data.volunteers.length;
+          document.getElementById('tabCountVolunteers').textContent = data.volunteers.length;
+
+          if (data.volunteers.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px;">No volunteers registered yet.</td></tr>`;
+            return;
+          }
+
+          tbody.innerHTML = data.volunteers.map(vol => `
+            <tr>
+              <td><strong>${escapeHtml(vol.fullName)}</strong></td>
+              <td>${escapeHtml(vol.phone)}</td>
+              <td><span style="font-size:0.85rem; color:var(--ink-soft);">${escapeHtml(vol.email)}</span></td>
+              <td>${escapeHtml(vol.city)}</td>
+              <td><span class="food-diet-badge veg" style="font-size:0.75rem; padding:2px 8px;">${escapeHtml(vol.rolePreference)}</span></td>
+              <td><span style="font-size:0.82rem; color:var(--green-700);">${escapeHtml(vol.availability)}</span></td>
+              <td>
+                <button class="btn-action" style="background:#fee2e2; color:#991b1b;" onclick="deleteVolunteer('${vol._id}')">Remove</button>
+              </td>
+            </tr>
+          `).join('');
+        }
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#b91c1c;">Failed to load volunteers.</td></tr>`;
+      }
+    }
+
+    async function deleteVolunteer(id) {
+      if (!confirm('Remove this volunteer?')) return;
+      try {
+        const res = await fetch(`/api/volunteers/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (res.ok && data.success) {
+          showToast('Volunteer removed');
+          loadAdminVolunteers();
+        }
+      } catch (e) {
+        showToast('Error removing volunteer');
+      }
+    }
+
+    // 4. Load Food Logistics
+    async function loadAdminFood() {
+      const tbody = document.getElementById('adminFoodTableBody');
+      try {
+        const res = await fetch('/api/food/all');
+        const data = await res.json();
+        if (data.success && data.data) {
+          document.getElementById('tabCountFood').textContent = data.data.length;
+          const totalServings = data.data.reduce((s, item) => s + (item.servingsCount || 0), 0);
+          document.getElementById('statMeals').textContent = totalServings;
+
+          if (data.data.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px;">No food listings yet.</td></tr>`;
+            return;
+          }
+
+          tbody.innerHTML = data.data.map(item => {
+            const isVeg = item.dietType === 'Veg' || item.dietType === 'Vegan';
+            const hasRecipient = item.recipient && item.recipient.organization;
+            const hasVolunteer = item.assignedVolunteer && item.assignedVolunteer.name && item.assignedVolunteer.name !== 'Pending assignment';
+
+            return `
+              <tr>
+                <td>
+                  <strong>${escapeHtml(item.title)}</strong>
+                  <div style="margin-top: 4px;">
+                    <span class="food-diet-badge ${isVeg ? 'veg' : 'non-veg'}" style="font-size:0.7rem; padding: 2px 8px;">
+                      ${item.dietType}
+                    </span>
+                    <span style="font-size: 0.75rem; color: var(--ink-soft); margin-left: 6px;">${item.category}</span>
+                  </div>
+                </td>
+                <td><strong>${escapeHtml(item.quantity)}</strong><div style="font-size: 0.75rem; color: var(--green-700);">~${item.servingsCount} meals</div></td>
+                <td><strong>${escapeHtml(item.donor?.name || 'N/A')}</strong><div style="font-size: 0.75rem; color: var(--ink-soft);">${escapeHtml(item.donor?.phone || '')}</div></td>
+                <td>${hasRecipient ? `<strong style="color:var(--blue-600);">${escapeHtml(item.recipient.organization)}</strong>` : '<span style="color:var(--ink-soft); font-style:italic;">Available</span>'}</td>
+                <td><span class="food-status-badge status-${item.status}">${item.status.toUpperCase()}</span></td>
+                <td>${hasVolunteer ? `<strong>${escapeHtml(item.assignedVolunteer.name)}</strong>` : '<span style="color:#94a3b8;">Unassigned</span>'}</td>
+                <td>
+                  <div class="action-btn-group">
+                    ${item.status === 'requested' || !hasVolunteer ? `<button class="btn-action btn-action-assign" onclick="openAssignModal('${item._id}')">Assign Driver</button>` : ''}
+                    ${item.status === 'assigned' ? `<button class="btn-action btn-action-assign" style="background:var(--purple-100); color:var(--purple-600);" onclick="updateStatus('${item._id}', 'in-transit')">Mark In-Transit</button>` : ''}
+                    ${item.status === 'in-transit' ? `<button class="btn-action btn-action-deliver" onclick="updateStatus('${item._id}', 'delivered')">Mark Delivered ✓</button>` : ''}
+                    <button class="btn-action" style="background:#fee2e2; color:#b91c1c;" onclick="deleteFood('${item._id}')">Delete</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('');
+        }
+      } catch (e) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:#b91c1c;">Failed to load food listings.</td></tr>`;
+      }
+    }
+
+    let cachedVolunteersList = [];
+
+    async function populateVolunteerDropdown() {
+      const select = document.getElementById('volunteerSelect');
+      if (!select) return;
+
+      try {
+        const res = await fetch('/api/volunteers');
+        const data = await res.json();
+        let list = (data.success && data.volunteers) ? data.volunteers : [];
+
+        // Also merge any users registered with role === 'volunteer'
+        if (allUsersCache && allUsersCache.length > 0) {
+          allUsersCache.forEach(u => {
+            if (u.role === 'volunteer') {
+              const exists = list.some(v => (v.email && v.email === u.email) || (v.fullName && v.fullName.includes(u.name)));
+              if (!exists) {
+                list.push({
+                  _id: u._id,
+                  fullName: u.name,
+                  phone: u.phone,
+                  email: u.email,
+                  city: u.city || 'Kolkata',
+                  rolePreference: 'Delivery Driver',
+                  vehicle: u.organization || 'Maruti Eeco (WB-02-AK-4411)'
+                });
+              }
+            }
+          });
+        }
+
+        cachedVolunteersList = list;
+
+        select.innerHTML = '<option value="">-- Select Volunteer from Database --</option>';
+
+        list.forEach(v => {
+          const name = v.fullName || v.name || 'Volunteer';
+          const phone = v.phone || '';
+          const area = v.city ? `(${v.city})` : '';
+          const vehicle = v.vehicle || (v.rolePreference && v.rolePreference.includes('Driver') ? 'Car / Bike' : 'Delivery Vehicle');
+          
+          const opt = document.createElement('option');
+          opt.value = name;
+          opt.textContent = `🚗 ${name} ${phone ? '• ' + phone : ''} ${area}`;
+          opt.dataset.phone = phone;
+          opt.dataset.vehicle = vehicle;
+          select.appendChild(opt);
+        });
+
+        const customOpt = document.createElement('option');
+        customOpt.value = '__custom__';
+        customOpt.textContent = '✏️ + Other / Enter Name Manually';
+        select.appendChild(customOpt);
+
+      } catch (err) {
+        console.error('Failed to load volunteer dropdown:', err);
+      }
+    }
+
+    function onVolunteerSelectChange(select) {
+      const customGroup = document.getElementById('customVolunteerGroup');
+      const nameInput = document.getElementById('volunteerName');
+      const phoneInput = document.getElementById('volunteerPhone');
+      const vehicleInput = document.getElementById('volunteerVehicle');
+
+      if (select.value === '__custom__') {
+        if (customGroup) customGroup.style.display = 'block';
+        if (nameInput) {
+          nameInput.required = true;
+          nameInput.value = '';
+          nameInput.focus();
+        }
+        if (phoneInput) phoneInput.value = '';
+        if (vehicleInput) vehicleInput.value = '';
+      } else if (select.value) {
+        if (customGroup) customGroup.style.display = 'none';
+        if (nameInput) {
+          nameInput.required = false;
+          nameInput.value = select.value;
+        }
+        const opt = select.options[select.selectedIndex];
+        if (opt) {
+          if (phoneInput) phoneInput.value = opt.dataset.phone || '';
+          if (vehicleInput) vehicleInput.value = opt.dataset.vehicle || '';
+        }
+      } else {
+        if (customGroup) customGroup.style.display = 'none';
+        if (nameInput) {
+          nameInput.required = false;
+          nameInput.value = '';
+        }
+        if (phoneInput) phoneInput.value = '';
+        if (vehicleInput) vehicleInput.value = '';
+      }
+    }
+
+    function openAssignModal(id) {
+      document.getElementById('assignFoodId').value = id;
+      const select = document.getElementById('volunteerSelect');
+      if (select) {
+        select.value = '';
+        onVolunteerSelectChange(select);
+      }
+      populateVolunteerDropdown();
+      document.getElementById('assignModal').classList.add('open');
+    }
+
+    function closeAssignModal() {
+      document.getElementById('assignModal').classList.remove('open');
+    }
+
+    function initAssignForm() {
+      const form = document.getElementById('assignForm');
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('assignFoodId').value;
+        const select = document.getElementById('volunteerSelect');
+        const customName = document.getElementById('volunteerName').value.trim();
+        const chosenName = (select && select.value && select.value !== '__custom__') ? select.value : customName;
+
+        if (!chosenName) {
+          showToast('Please select or enter a volunteer driver name.');
+          return;
+        }
+
+        const payload = {
+          status: 'assigned',
+          volunteerName: chosenName,
+          volunteerPhone: document.getElementById('volunteerPhone').value.trim(),
+          vehicle: document.getElementById('volunteerVehicle').value.trim()
+        };
+
+        try {
+          const res = await fetch(`/api/food/status/${id}`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await res.json();
+          if (res.ok && result.success) {
+            closeAssignModal();
+            showToast(`✓ Assigned to ${chosenName}!`);
+            loadAdminFood();
+          }
+        } catch (e) {
+          showToast('Error assigning driver');
+        }
+      });
+    }
+
+    async function updateStatus(id, newStatus) {
+      try {
+        const res = await fetch(`/api/food/status/${id}`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ status: newStatus })
+        });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          showToast(`✓ Status updated to ${newStatus}`);
+          loadAdminFood();
+        }
+      } catch (e) {
+        showToast('Error updating status');
+      }
+    }
+
+    async function deleteFood(id) {
+      if (!confirm('Delete this food listing?')) return;
+      try {
+        const res = await fetch(`/api/food/${id}`, { method: 'DELETE' });
+        const result = await res.json();
+        if (res.ok && result.success) {
+          showToast('Listing deleted');
+          loadAdminFood();
+        }
+      } catch (e) {
+        showToast('Error deleting listing');
+      }
+    }
+
+    function showToast(msg) {
+      let toast = document.querySelector('.toast');
+      if (!toast) return;
+      toast.querySelector('.toast-text').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toast._timer);
+      toast._timer = setTimeout(() => toast.classList.remove('show'), 3800);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+  </script>
+  <script src="main_careconnect.js"></script>
+</body>
+</html>
